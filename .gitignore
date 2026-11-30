@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+dist-electron/
+release/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.backups/
+android/.gradle/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/www/

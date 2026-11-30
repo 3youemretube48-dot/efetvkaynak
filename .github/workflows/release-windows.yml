@@ -1,0 +1,197 @@
+name: Build and Release IPFLIX Windows
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Release tag (must match package.json version, e.g. v1.0.7)'
+        required: true
+        default: 'v1.0.7'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ipflix-windows-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-release-windows:
+    name: Test, Build & Publish IPFlix-Windows-Setup.exe
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve release tag
+        id: meta
+        shell: pwsh
+        run: |
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $tag = "${{ inputs.tag_name }}".Trim()
+          } else {
+            $tag = "${{ github.ref_name }}".Trim()
+          }
+          if ($tag -notmatch '^v\d+\.\d+\.\d+$') {
+            throw "Invalid release tag '$tag'. Expected SemVer tag such as v1.0.0"
+          }
+          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Verify Public Release repository access & readiness
+        id: release_repo
+        shell: pwsh
+        env:
+          PUBLIC_RELEASE_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:PUBLIC_RELEASE_TOKEN)) {
+            throw "PUBLIC_RELEASE_TOKEN secret is missing. Add a GitHub PAT with write access to ipflixstream/ipflix-releasess under Settings -> Secrets and variables -> Actions."
+          }
+          $headers = @{
+            Authorization = "Bearer $($env:PUBLIC_RELEASE_TOKEN)"
+            Accept = "application/vnd.github+json"
+            "User-Agent" = "IPFLIX-Release-Workflow"
+          }
+          $repoInfo = Invoke-RestMethod -Uri "https://api.github.com/repos/ipflixstream/ipflix-releasess" -Headers $headers -Method Get
+          if ($repoInfo.permissions -and (-not $repoInfo.permissions.push)) {
+            throw "PUBLIC_RELEASE_TOKEN does not have push/release write permission on ipflixstream/ipflix-releasess."
+          }
+          $defaultBranch = if ([string]::IsNullOrWhiteSpace($repoInfo.default_branch)) { "main" } else { [string]$repoInfo.default_branch }
+
+          # GitHub Releases API cannot create a tag/release in an empty repository (0 commits).
+          $isEmptyRepo = $false
+          try {
+            $commits = Invoke-RestMethod -Uri "https://api.github.com/repos/ipflixstream/ipflix-releasess/commits?per_page=1" -Headers $headers -Method Get
+            if (-not $commits -or $commits.Count -eq 0) {
+              $isEmptyRepo = $true
+            }
+          } catch {
+            $statusCode = if ($_.Exception.Response) { [int]$_.Exception.Response.StatusCode } else { 0 }
+            if ($statusCode -eq 409) {
+              $isEmptyRepo = $true
+            } else {
+              throw
+            }
+          }
+
+          if ($isEmptyRepo) {
+            Write-Host "ipflixstream/ipflix-releasess has no commits yet; creating initial public README.md on '$defaultBranch'..."
+            $readmeText = "# IPFLIX Official Releases`n`nPublic Windows installer and auto-update release artifacts for IPFLIX.`n"
+            $readmeBase64 = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($readmeText))
+            $initBody = @{
+              message = "chore: initialize public releases repository"
+              content = $readmeBase64
+              branch = $defaultBranch
+            } | ConvertTo-Json
+            Invoke-RestMethod -Uri "https://api.github.com/repos/ipflixstream/ipflix-releasess/contents/README.md" -Headers $headers -Method Put -Body $initBody -ContentType "application/json" | Out-Null
+          }
+
+          "default_branch=$defaultBranch" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          Write-Host "Verified access to public release repo: $($repoInfo.full_name) (private=$($repoInfo.private), default_branch=$defaultBranch)"
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Verify version matches release tag
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ steps.meta.outputs.tag }}
+        run: npm run version:sync -- --check
+
+      - name: TypeScript type check
+        run: npm run lint
+
+      - name: Run automated updater & integrity tests
+        run: npm test
+
+      - name: Build production Vite bundle and Electron backend
+        env:
+          IPFLIX_REQUIRE_FFMPEG: '1'
+        run: |
+          npm run build
+          npm run electron:build:main
+
+      - name: Verify bundled FFmpeg & FFprobe before Windows packaging
+        shell: pwsh
+        run: |
+          foreach ($f in @("dist-electron/bin/ffmpeg.exe", "dist-electron/bin/ffprobe.exe")) {
+            if (-not (Test-Path $f)) {
+              throw "Missing bundled Windows media binary: $f"
+            }
+            $bytes = [System.IO.File]::ReadAllBytes($f)
+            if ($bytes.Length -lt 10000000 -or $bytes[0] -ne 0x4D -or $bytes[1] -ne 0x5A) {
+              throw "Invalid Windows PE binary for $f ($($bytes.Length) bytes)"
+            }
+          }
+
+      - name: Build Windows NSIS Setup EXE, blockmap & latest.yml
+        env:
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          CSC_IDENTITY_AUTO_DISCOVERY: ${{ secrets.CSC_LINK != '' }}
+        run: npx electron-builder --config electron-builder.yml --win nsis --publish never
+
+      - name: Verify installer, bundled FFmpeg, latest.yml & generate SHA-256 checksums
+        shell: pwsh
+        env:
+          PUBLIC_RELEASE_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN }}
+          RELEASE_TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          $exe = "release/IPFlix-Windows-Setup.exe"
+          $blockmap = "release/IPFlix-Windows-Setup.exe.blockmap"
+          $latest = "release/latest.yml"
+          $packedFfmpeg = "release/win-unpacked/resources/bin/ffmpeg.exe"
+          $packedFfprobe = "release/win-unpacked/resources/bin/ffprobe.exe"
+          foreach ($f in @($exe, $blockmap, $latest, $packedFfmpeg, $packedFfprobe)) {
+            if (-not (Test-Path $f)) {
+              throw "Expected Windows update artifact not found at $f"
+            }
+          }
+          foreach ($bin in @($exe, $packedFfmpeg, $packedFfprobe)) {
+            $bytes = [System.IO.File]::ReadAllBytes($bin)
+            if ($bytes.Length -lt 10000000 -or $bytes[0] -ne 0x4D -or $bytes[1] -ne 0x5A) {
+              throw "Invalid PE executable header or file too small for $bin ($($bytes.Length) bytes)"
+            }
+          }
+          & $packedFfmpeg -version | Select-Object -First 2
+          & $packedFfprobe -version | Select-Object -First 2
+          node scripts/generate-release-checksums.mjs
+          Get-Content release/latest.yml
+          Get-Content release/SHA256SUMS.txt
+
+      - name: Publish Windows Release to Public Repository (ipflixstream/ipflix-releasess)
+        uses: softprops/action-gh-release@v2
+        with:
+          repository: ipflixstream/ipflix-releasess
+          token: ${{ secrets.PUBLIC_RELEASE_TOKEN }}
+          tag_name: ${{ steps.meta.outputs.tag }}
+          target_commitish: ${{ steps.release_repo.outputs.default_branch }}
+          name: IPFLIX ${{ steps.meta.outputs.tag }}
+          draft: false
+          prerelease: false
+          generate_release_notes: false
+          body: |
+            ## IPFLIX ${{ steps.meta.outputs.tag }} (Windows)
+            Resmi Windows masaüstü kurulum ve otomatik güncelleme paketi (NSIS Setup + `electron-updater`).
+
+            ### Güncelleme & Doğrulama Dosyaları
+            - `IPFlix-Windows-Setup.exe`
+            - `IPFlix-Windows-Setup.exe.blockmap`
+            - `latest.yml` (SHA-512 otomatik güncelleme manifesti)
+            - `IPFlix-Windows-Setup.exe.sha256`
+            - `SHA256SUMS.txt` ve `ipflix-release.json`
+          files: |
+            release/IPFlix-Windows-Setup.exe
+            release/IPFlix-Windows-Setup.exe.blockmap
+            release/latest.yml
+            release/IPFlix-Windows-Setup.exe.sha256
+            release/SHA256SUMS.txt
+            release/ipflix-release.json

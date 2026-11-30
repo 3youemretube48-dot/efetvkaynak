@@ -1,0 +1,288 @@
+name: Build Google Play Single AAB (Phone & TV)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ipflix-google-play-aab-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-google-play-aab:
+    name: Build & Verify Signed Google Play AAB (com.ipflix.app)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Android signing secrets
+        shell: bash
+        env:
+          HAS_KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+          HAS_KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD != '' }}
+          HAS_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS != '' }}
+          HAS_KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD != '' }}
+        run: |
+          if [ "$HAS_KS" != "true" ] || [ "$HAS_KS_PASS" != "true" ] || [ "$HAS_ALIAS" != "true" ] || [ "$HAS_KEY_PASS" != "true" ]; then
+            echo "::error::Missing Android signing secrets. Configure ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, and ANDROID_KEY_PASSWORD in GitHub Repository Secrets."
+            exit 1
+          fi
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+
+      - name: Accept Android SDK licenses
+        shell: bash
+        run: yes | sdkmanager --licenses >/dev/null 2>&1 || true
+
+      - name: Setup Gradle 8.11.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Verify synchronized versions (including Google Play playPhone)
+        run: npm run version:sync -- --check
+
+      - name: Build production Vite bundle
+        run: npm run build
+
+      - name: Prepare Android assets, launcher icons, and SDK local.properties
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ ! -f "dist/index.html" ]; then
+            echo "::error::Missing dist/index.html after Vite build."
+            exit 1
+          fi
+
+          rm -rf android/app/src/main/assets/www
+          mkdir -p android/app/src/main/assets/www
+          cp -R dist/. android/app/src/main/assets/www/
+
+          if [ -f "electron/assets/icon.png" ]; then
+            for density in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+              mkdir -p "android/app/src/main/res/$density"
+              cp -f electron/assets/icon.png "android/app/src/main/res/$density/ic_launcher.png"
+            done
+          fi
+
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          if [ -z "$SDK_DIR" ]; then
+            echo "::error::ANDROID_HOME / ANDROID_SDK_ROOT is not set."
+            exit 1
+          fi
+          printf 'sdk.dir=%s\n' "$SDK_DIR" > android/local.properties
+
+      - name: Decode release keystore to temporary runner directory
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          KEYSTORE_FILE="${RUNNER_TEMP}/ipflix-release.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > "$KEYSTORE_FILE"
+          chmod 600 "$KEYSTORE_FILE"
+          if [ ! -s "$KEYSTORE_FILE" ]; then
+            echo "::error::Decoded keystore file is empty."
+            exit 1
+          fi
+
+      - name: Build signed Google Play release AAB (playPhone)
+        shell: bash
+        working-directory: android
+        env:
+          ANDROID_HOME: ${{ env.ANDROID_HOME }}
+          ANDROID_SDK_ROOT: ${{ env.ANDROID_SDK_ROOT }}
+          IPFLIX_REQUIRE_SIGNING: 'true'
+          IPFLIX_KEYSTORE_PATH: ${{ runner.temp }}/ipflix-release.jks
+          IPFLIX_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          IPFLIX_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          IPFLIX_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          gradle bundlePlayPhoneRelease --no-daemon --max-workers=1
+
+      - name: Collect, verify with jarsigner, and checksum Google Play AAB
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          PLAY_AAB_SRC="android/app/build/outputs/bundle/playPhoneRelease/app-playPhone-release.aab"
+          if [ ! -f "$PLAY_AAB_SRC" ]; then
+            echo "::error::Missing Google Play AAB at $PLAY_AAB_SRC"
+            exit 1
+          fi
+
+          mkdir -p release
+          PLAY_AAB="release/IPFlix-GooglePlay.aab"
+          cp -f "$PLAY_AAB_SRC" "$PLAY_AAB"
+
+          echo "Verifying signature for $PLAY_AAB..."
+          VERIFY_OUT="$(jarsigner -verify -verbose -certs "$PLAY_AAB" 2>&1)"
+          if ! grep -q "jar verified\." <<<"$VERIFY_OUT"; then
+            echo "::error::jarsigner verification failed for $PLAY_AAB"
+            echo "$VERIFY_OUT" | tail -n 30
+            exit 1
+          fi
+          if grep -qi "jar is unsigned" <<<"$VERIFY_OUT"; then
+            echo "::error::$PLAY_AAB is unsigned."
+            exit 1
+          fi
+          echo "$VERIFY_OUT" | tail -n 10
+
+          python3 - "$PLAY_AAB" <<'PY'
+          import os, re, sys, zipfile
+
+          def read_varint(buf, pos):
+              val = 0
+              shift = 0
+              while pos < len(buf):
+                  b = buf[pos]
+                  pos += 1
+                  val |= (b & 0x7f) << shift
+                  if not (b & 0x80):
+                      return val, pos
+                  shift += 7
+              raise ValueError("Truncated varint")
+
+          def iter_pb(buf):
+              pos = 0
+              while pos < len(buf):
+                  tag, pos = read_varint(buf, pos)
+                  field = tag >> 3
+                  wt = tag & 0x07
+                  if wt == 0:
+                      v, pos = read_varint(buf, pos)
+                      yield field, wt, v
+                  elif wt == 1:
+                      yield field, wt, buf[pos:pos + 8]
+                      pos += 8
+                  elif wt == 2:
+                      ln, pos = read_varint(buf, pos)
+                      yield field, wt, buf[pos:pos + ln]
+                      pos += ln
+                  elif wt == 5:
+                      yield field, wt, buf[pos:pos + 4]
+                      pos += 4
+                  else:
+                      raise ValueError(f"Unsupported wire type {wt}")
+
+          def extract_target_sdk_from_pb(buf):
+              strings = []
+              varints = []
+              submsgs = []
+              try:
+                  for _field, wt, val in iter_pb(buf):
+                      if wt == 2:
+                          try:
+                              s = val.decode("utf-8")
+                              if s and all(ch.isprintable() for ch in s):
+                                  strings.append(s)
+                          except UnicodeDecodeError:
+                              pass
+                          submsgs.append(val)
+                      elif wt == 0:
+                          varints.append(val)
+              except Exception:
+                  return None
+
+              if "targetSdkVersion" in strings:
+                  for s in strings:
+                      if s.isdigit():
+                          return int(s)
+                  for sub in submsgs:
+                      try:
+                          for _f2, wt2, v2 in iter_pb(sub):
+                              if wt2 == 0 and 1 <= v2 <= 100:
+                                  return v2
+                              if wt2 == 2:
+                                  for _f3, wt3, v3 in iter_pb(v2):
+                                      if wt3 == 0 and 1 <= v3 <= 100:
+                                          return v3
+                      except Exception:
+                          pass
+
+              for sub in submsgs:
+                  found = extract_target_sdk_from_pb(sub)
+                  if found is not None:
+                      return found
+              return None
+
+          p = sys.argv[1]
+          with zipfile.ZipFile(p) as zf:
+              names = zf.namelist()
+              if "base/assets/www/index.html" not in names:
+                  sys.exit(f"Missing base/assets/www/index.html in {p}")
+              if "base/manifest/AndroidManifest.xml" not in names:
+                  sys.exit(f"Missing base/manifest/AndroidManifest.xml in {p}")
+              manifest_pb = zf.read("base/manifest/AndroidManifest.xml")
+              for required in [
+                  b"com.ipflix.app",
+                  b"android.software.leanback",
+                  b"android.hardware.touchscreen",
+                  b"android.intent.category.LAUNCHER",
+                  b"android.intent.category.LEANBACK_LAUNCHER",
+                  b"tv_banner",
+                  b"uses-sdk",
+                  b"targetSdkVersion",
+              ]:
+                  if required not in manifest_pb:
+                      sys.exit(f"AAB manifest missing required Phone/TV entry: {required.decode()}")
+              if b"REQUEST_INSTALL_PACKAGES" in manifest_pb:
+                  sys.exit("AAB manifest must NOT contain REQUEST_INSTALL_PACKAGES")
+              target_sdk = extract_target_sdk_from_pb(manifest_pb)
+              if target_sdk != 36:
+                  sys.exit(f"Expected AAB targetSdkVersion == 36, got {target_sdk}")
+              merged_xml = "android/app/build/intermediates/merged_manifests/playPhoneRelease/processPlayPhoneReleaseManifest/AndroidManifest.xml"
+              if os.path.isfile(merged_xml):
+                  xml_txt = open(merged_xml, "r", encoding="utf-8").read()
+                  if not re.search(r'android:targetSdkVersion="36"', xml_txt):
+                      sys.exit(f"Merged manifest XML {merged_xml} does not specify android:targetSdkVersion=\"36\"")
+              has_banner = any("tv_banner" in n for n in names)
+              if not has_banner:
+                  sys.exit(f"Missing tv_banner resource in {p}")
+              has_sf = any(n.startswith("META-INF/") and n.endswith(".SF") for n in names)
+              has_sig = any(n.startswith("META-INF/") and (n.endswith(".RSA") or n.endswith(".DSA") or n.endswith(".EC")) for n in names)
+              if not (has_sf and has_sig):
+                  sys.exit(f"Missing JAR signature entries in META-INF/ for {p}")
+              print(f"Verified AAB manifest targetSdkVersion={target_sdk} (Phone + TV compatible)")
+          PY
+
+          (cd release && sha256sum IPFlix-GooglePlay.aab > IPFlix-GooglePlay.aab.sha256)
+
+          PLAY_VER="$(node --input-type=module -e "import { readPlatformVersions } from './scripts/sync-version.mjs'; const v = readPlatformVersions().androidPlayPhone; console.log(v.version + ' (' + v.versionCode + ')')")"
+          echo "Verified unified Google Play AAB (com.ipflix.app): $PLAY_VER"
+
+      - name: Clean up temporary keystore
+        if: always()
+        shell: bash
+        run: rm -f "${{ runner.temp }}/ipflix-release.jks"
+
+      - name: Upload unified Google Play AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ipflix-google-play-aab
+          path: |
+            release/IPFlix-GooglePlay.aab
+            release/IPFlix-GooglePlay.aab.sha256
+          if-no-files-found: error

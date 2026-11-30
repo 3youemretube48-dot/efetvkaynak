@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Dark cinema backdrop -->
+    <path
+        android:fillColor="#08090D"
+        android:pathData="M0,0h320v180h-320z" />
+    <path
+        android:fillColor="#140A0E"
+        android:pathData="M0,0h320v90h-320z" />
+
+    <!-- App icon tile -->
+    <path
+        android:fillColor="#161923"
+        android:strokeColor="#2D313F"
+        android:strokeWidth="1.5"
+        android:pathData="M55,62h30c7.2,0 13,5.8 13,13v30c0,7.2 -5.8,13 -13,13h-30c-7.2,0 -13,-5.8 -13,-13v-30c0,-7.2 5.8,-13 13,-13z" />
+    <!-- Crimson monolith pillar ("I") -->
+    <path
+        android:fillColor="#E50914"
+        android:pathData="M55.3,74.6h6.4v30.8h-6.4z" />
+    <!-- Play prism -->
+    <path
+        android:fillColor="#F5F7FA"
+        android:pathData="M65.8,75.3L87.4,88.0L87.4,92.0L65.8,104.7z" />
+    <!-- Crimson kinetic bevel cut -->
+    <path
+        android:fillColor="#E50914"
+        android:pathData="M65.8,96.6L80.4,90.0L65.8,102.0z" />
+
+    <!-- Wordmark "IP" (#F5F7FA) -->
+    <!-- I -->
+    <path
+        android:fillColor="#F5F7FA"
+        android:pathData="M114,72h7v36h-7z" />
+    <!-- P -->
+    <path
+        android:fillColor="#F5F7FA"
+        android:pathData="M130,72h15c5.8,0 10.5,4.7 10.5,10.5S150.8,93 145,93h-8v15h-7z M137,78v9h7.5c2.5,0 4.5,-2 4.5,-4.5s-2,-4.5 -4.5,-4.5z" />
+
+    <!-- Wordmark "FLIX" (#E50914) -->
+    <!-- F -->
+    <path
+        android:fillColor="#E50914"
+        android:pathData="M164,72h22v6.5h-15v8h11.5v6.5h-11.5v15h-7z" />
+    <!-- L -->
+    <path
+        android:fillColor="#E50914"
+        android:pathData="M191,72h7v29.5h14.5v6.5h-21.5z" />
+    <!-- I -->
+    <path
+        android:fillColor="#E50914"
+        android:pathData="M218,72h7v36h-7z" />
+    <!-- X -->
+    <path
+        android:fillColor="#E50914"
+        android:pathData="M232,72h8.2l6.8,11.6L253.8,72H262l-10.8,17.6L262.4,108H254l-7,-12l-7,12h-8.4l11.2,-18.4z" />
+</vector>

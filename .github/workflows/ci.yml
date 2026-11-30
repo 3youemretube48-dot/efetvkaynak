@@ -1,0 +1,102 @@
+name: CI Build & Windows Package Check
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ipflix-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-package-windows:
+    name: Lint, Test & Build Windows Setup
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Verify version synchronization
+        run: npm run version:sync -- --check
+
+      - name: TypeScript type check
+        run: npm run lint
+
+      - name: Run automated updater & integrity tests
+        run: npm test
+
+      - name: Build production frontend & Electron backend
+        env:
+          IPFLIX_REQUIRE_FFMPEG: '1'
+        run: |
+          npm run build
+          npm run electron:build:main
+
+      - name: Verify bundled FFmpeg & FFprobe before Windows packaging
+        shell: pwsh
+        run: |
+          foreach ($f in @("dist-electron/bin/ffmpeg.exe", "dist-electron/bin/ffprobe.exe")) {
+            if (-not (Test-Path $f)) {
+              throw "Missing bundled Windows media binary: $f"
+            }
+            $bytes = [System.IO.File]::ReadAllBytes($f)
+            if ($bytes.Length -lt 10000000 -or $bytes[0] -ne 0x4D -or $bytes[1] -ne 0x5A) {
+              throw "Invalid Windows PE binary for $f ($($bytes.Length) bytes)"
+            }
+          }
+
+      - name: Build Windows NSIS Setup & latest.yml (dry run, no publish)
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --config electron-builder.yml --win nsis --publish never
+
+      - name: Verify generated Windows installer, bundled FFmpeg, blockmap & latest.yml
+        shell: pwsh
+        run: |
+          $exe = "release/IPFlix-Windows-Setup.exe"
+          $blockmap = "release/IPFlix-Windows-Setup.exe.blockmap"
+          $latest = "release/latest.yml"
+          $packedFfmpeg = "release/win-unpacked/resources/bin/ffmpeg.exe"
+          $packedFfprobe = "release/win-unpacked/resources/bin/ffprobe.exe"
+          foreach ($f in @($exe, $blockmap, $latest, $packedFfmpeg, $packedFfprobe)) {
+            if (-not (Test-Path $f)) {
+              throw "Expected build artifact missing: $f"
+            }
+          }
+          foreach ($bin in @($exe, $packedFfmpeg, $packedFfprobe)) {
+            $bytes = [System.IO.File]::ReadAllBytes($bin)
+            if ($bytes.Length -lt 10000000 -or $bytes[0] -ne 0x4D -or $bytes[1] -ne 0x5A) {
+              throw "Invalid PE executable header or file too small for $bin ($($bytes.Length) bytes)"
+            }
+          }
+          & $packedFfmpeg -version | Select-Object -First 2
+          & $packedFfprobe -version | Select-Object -First 2
+          Get-Content $latest
+
+      - name: Upload CI Windows build artifact (no release published)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ipflix-windows-ci-build
+          retention-days: 7
+          path: |
+            release/IPFlix-Windows-Setup.exe
+            release/IPFlix-Windows-Setup.exe.blockmap
+            release/latest.yml
+          if-no-files-found: error
