@@ -8,7 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-test('VideoWatermark renders centered diagonal repeated IPFLIX marks with transparent brand styling', () => {
+test('VideoWatermark renders centered diagonal repeated EFE HDTV marks with transparent brand styling', () => {
   const watermarkSrc = fs.readFileSync(
     path.join(ROOT_DIR, 'src', 'components', 'VideoWatermark.tsx'),
     'utf8'
@@ -17,7 +17,7 @@ test('VideoWatermark renders centered diagonal repeated IPFLIX marks with transp
   assert.match(watermarkSrc, /WATERMARK_COLS = \[-3, -2, -1, 0, 1, 2, 3\]/);
   assert.match(watermarkSrc, /aria-hidden="true"/);
   assert.match(watermarkSrc, /data-testid="ipflix-video-watermark"/);
-  assert.match(watermarkSrc, />\s*IPFLIX\s*</);
+  assert.match(watermarkSrc, />\s*EFE HDTV\s*</);
 
   const cssSrc = fs.readFileSync(path.join(ROOT_DIR, 'src', 'index.css'), 'utf8');
   const wmBlockMatch = cssSrc.match(/\.ipflix-video-watermark\s*\{[\s\S]*?\}/);
@@ -33,7 +33,7 @@ test('VideoWatermark renders centered diagonal repeated IPFLIX marks with transp
   assert.ok(stageMatch, '.ipflix-video-watermark-stage CSS block must exist');
   assert.match(stageMatch[0], /transform:\s*rotate\(-30deg\);/);
   assert.match(stageMatch[0], /background:\s*transparent;/);
-  assert.match(stageMatch[0], /color:\s*var\(--color-crimson,\s*#E50914\);/);
+  assert.match(stageMatch[0], /color:\s*var\(--color-amber-gold,\s*#FFB800\);/);
 
   const opacityMatch = stageMatch[0].match(/opacity:\s*([0-9.]+);/);
   assert.ok(opacityMatch, 'Watermark stage must define explicit opacity');
@@ -51,7 +51,7 @@ test('VideoWatermark is mounted exclusively inside VideoPlayer over the video su
   assert.match(playerSrc, /import \{ VideoWatermark \} from '\.\/VideoWatermark';/);
   assert.match(
     playerSrc,
-    /<\/video>\s*\n\s*\{\/\* Diagonal IPFLIX playback watermark overlay \(Movies, Episodes, Live TV\) \*\/\}\s*\n\s*\{!errorMessage && <VideoWatermark embedded=\{embedded\} \/>\}/
+    /<\/video>\s*\n\s*\{\/\* Diagonal EFE HDTV playback watermark overlay \(Movies, Episodes, Live TV\) \*\/\}\s*\n\s*\{!errorMessage && <VideoWatermark embedded=\{embedded\} \/>\}/
   );
 
   // Confirm Movie/Episode/Fullscreen Live TV use VideoPlayer via App.tsx and Live TV embedded uses VideoPlayer via LiveTVView.tsx

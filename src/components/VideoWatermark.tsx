@@ -25,7 +25,7 @@ export function VideoWatermark({ embedded = false }: VideoWatermarkProps) {
             >
               {WATERMARK_COLS.map((col) => (
                 <span key={`${row}-${col}`} className="ipflix-video-watermark-mark">
-                  IPFLIX
+                  EFE HDTV
                 </span>
               ))}
             </div>

@@ -9,8 +9,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-export const RELEASE_OWNER = 'ipflixstream';
-export const RELEASE_REPO = 'ipflix-releasess';
+export const RELEASE_OWNER = '3youemretube48-dot';
+export const RELEASE_REPO = 'efetvkaynak';
 
 export const PROTECTED_WINDOWS_ASSETS = new Set([
   'IPFlix-Windows-Setup.exe',
@@ -217,7 +217,7 @@ async function githubRequest(url, token, options = {}) {
       Authorization: `Bearer ${token}`,
       Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28',
-      'User-Agent': 'IPFLIX-Android-Release-Publisher',
+      'User-Agent': 'EFETV-Android-Release-Publisher',
       ...(options.headers || {}),
     },
   });
@@ -383,14 +383,14 @@ export function buildAndroidReleaseCreatePayload({
 }
 
 async function runCli() {
-  const token = (process.env.PUBLIC_RELEASE_TOKEN || '').trim();
+  const token = (process.env.EFETV_GITHUB_TOKEN || '').trim();
   const tag = (process.env.RELEASE_TAG || '').trim();
   const explicitTarget = (process.env.ANDROID_RELEASE_TARGET || '').trim().toLowerCase();
   const targetCommitish = (process.env.TARGET_COMMITISH || 'main').trim();
   const releaseDir = path.resolve(process.env.RELEASE_DIR || path.join(ROOT_DIR, 'release'));
 
   if (!token) {
-    throw new Error('PUBLIC_RELEASE_TOKEN is required to publish Android APKs to ipflixstream/ipflix-releasess.');
+    throw new Error('EFETV_GITHUB_TOKEN is required to publish Android APKs to 3youemretube48-dot/efetvkaynak.');
   }
 
   const platformVersions = readPlatformVersions(ROOT_DIR);
@@ -519,7 +519,7 @@ async function runCli() {
     }
   }
 
-  console.log('[android-release] Android Phone & TV APKs published safely to ipflixstream/ipflix-releasess.');
+  console.log('[android-release] Android Phone & TV APKs published safely to 3youemretube48-dot/efetvkaynak.');
   console.log(plan.mergedSumsText.trim());
 }
 

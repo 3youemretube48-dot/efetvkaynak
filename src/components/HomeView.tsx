@@ -89,7 +89,7 @@ function ContentRail({
             type="button"
             onClick={() => scrollByAmount(-1)}
             aria-label={scrollLeftLabel}
-            className="hidden sm:flex w-8 h-8 rounded-full bg-[#12141B] border border-white/10 hover:border-white/25 text-white/80 hover:text-white items-center justify-center transition-colors active:scale-95"
+            className="hidden sm:flex w-8 h-8 rounded-full bg-[#0E1526] border border-white/10 hover:border-white/25 text-white/80 hover:text-white items-center justify-center transition-colors active:scale-95"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -97,7 +97,7 @@ function ContentRail({
             type="button"
             onClick={() => scrollByAmount(1)}
             aria-label={scrollRightLabel}
-            className="hidden sm:flex w-8 h-8 rounded-full bg-[#12141B] border border-white/10 hover:border-white/25 text-white/80 hover:text-white items-center justify-center transition-colors active:scale-95"
+            className="hidden sm:flex w-8 h-8 rounded-full bg-[#0E1526] border border-white/10 hover:border-white/25 text-white/80 hover:text-white items-center justify-center transition-colors active:scale-95"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -405,7 +405,7 @@ export function HomeView({
       {/* KIDS PROFILE NOTICE STRIP */}
       {isKidsProfile && (
         <div className="px-4 sm:px-8 lg:px-12 xl:px-14">
-          <div className="rounded-xl bg-[#12141B] border border-amber-500/25 px-4 sm:px-5 py-3.5 flex items-center gap-3 text-xs text-amber-200">
+          <div className="rounded-xl bg-[#0E1526] border border-amber-500/25 px-4 sm:px-5 py-3.5 flex items-center gap-3 text-xs text-amber-200">
             <Shield className="w-4 h-4 text-amber-400 shrink-0" />
             <span>{t('home.kidsBanner')}</span>
           </div>
@@ -415,7 +415,7 @@ export function HomeView({
       {/* SUBTLE SOURCE STRIP WHEN ON DEMO */}
       {activePlaylist?.type === 'demo' && (
         <div className="px-4 sm:px-8 lg:px-12 xl:px-14">
-          <div className="rounded-xl bg-[#12141B] border border-white/[0.08] px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+          <div className="rounded-xl bg-[#0E1526] border border-white/[0.08] px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
             <div className="space-y-0.5">
               <h2 className="text-sm font-bold text-white">{t('home.demoTitle')}</h2>
               <p className="text-xs text-[#9CA3B2] leading-relaxed">{t('home.demoDesc')}</p>
@@ -424,7 +424,7 @@ export function HomeView({
               type="button"
               data-focusable="true"
               onClick={onOpenAddPlaylist}
-              className="min-h-[44px] sm:min-h-[40px] px-4 py-2.5 rounded-lg bg-[#E50914] hover:bg-[#F6121D] active:scale-[0.98] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 transition-all whitespace-nowrap shrink-0"
+              className="min-h-[44px] sm:min-h-[40px] px-4 py-2.5 rounded-lg bg-[#FFB800] hover:bg-[#FFC933] active:scale-[0.98] text-[#070B14] text-xs font-bold inline-flex items-center justify-center gap-2 transition-all whitespace-nowrap shrink-0"
             >
               <Plus className="w-4 h-4" />
               {t('nav.connectIptv')}
@@ -783,7 +783,7 @@ export function HomeView({
       {/* EMPTY FALLBACK */}
       {channels.length === 0 && movies.length === 0 && series.length === 0 && (
         <div className="px-4 sm:px-8 lg:px-12 xl:px-14">
-          <div className="rounded-2xl bg-[#12141B] border border-white/10 p-12 text-center flex flex-col items-center gap-4">
+          <div className="rounded-2xl bg-[#0E1526] border border-white/10 p-12 text-center flex flex-col items-center gap-4">
             <Tv className="w-10 h-10 text-[#666E80]" />
             <h2 className="text-xl font-bold text-white">{t('home.emptyTitle')}</h2>
             <p className="text-sm text-[#9CA3B2] max-w-md">{t('home.emptyDesc')}</p>
@@ -791,7 +791,7 @@ export function HomeView({
               type="button"
               data-focusable="true"
               onClick={onOpenAddPlaylist}
-              className="px-5 py-2.5 rounded-lg bg-[#E50914] hover:bg-[#F6121D] text-white text-sm font-semibold transition-colors"
+              className="px-5 py-2.5 rounded-lg bg-[#FFB800] hover:bg-[#FFC933] text-[#070B14] text-sm font-bold transition-colors"
             >
               {t('home.connectSource')}
             </button>

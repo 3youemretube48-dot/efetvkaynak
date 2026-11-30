@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: 'Android-specific release tag in ipflixstream/ipflix-releasess (e.g. v1.0.9-android, never bare v1.0.9)'
+        description: 'Android-specific release tag in 3youemretube48-dot/efetvkaynak (e.g. v1.0.9-android, never bare v1.0.9)'
         required: true
         default: 'v1.0.9-android'
         type: string
@@ -90,29 +90,29 @@ jobs:
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "target=$TARGET" >> "$GITHUB_OUTPUT"
 
-      - name: Verify Public Release repository access & readiness
+      - name: Verify Release repository access & readiness
         id: release_repo
         shell: pwsh
         env:
-          PUBLIC_RELEASE_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN }}
+          EFETV_GITHUB_TOKEN: ${{ secrets.EFETV_GITHUB_TOKEN }}
         run: |
-          if ([string]::IsNullOrWhiteSpace($env:PUBLIC_RELEASE_TOKEN)) {
-            throw "PUBLIC_RELEASE_TOKEN secret is missing. Add a GitHub PAT with write access to ipflixstream/ipflix-releasess under Settings -> Secrets and variables -> Actions."
+          if ([string]::IsNullOrWhiteSpace($env:EFETV_GITHUB_TOKEN)) {
+            throw "EFETV_GITHUB_TOKEN secret is missing. Add a GitHub PAT with write access to 3youemretube48-dot/efetvkaynak under Settings -> Secrets and variables -> Actions."
           }
           $headers = @{
-            Authorization = "Bearer $($env:PUBLIC_RELEASE_TOKEN)"
+            Authorization = "Bearer $($env:EFETV_GITHUB_TOKEN)"
             Accept = "application/vnd.github+json"
-            "User-Agent" = "IPFLIX-Android-Release-Workflow"
+            "User-Agent" = "EFETV-Android-Release-Workflow"
           }
-          $repoInfo = Invoke-RestMethod -Uri "https://api.github.com/repos/ipflixstream/ipflix-releasess" -Headers $headers -Method Get
+          $repoInfo = Invoke-RestMethod -Uri "https://api.github.com/repos/3youemretube48-dot/efetvkaynak" -Headers $headers -Method Get
           if ($repoInfo.permissions -and (-not $repoInfo.permissions.push)) {
-            throw "PUBLIC_RELEASE_TOKEN does not have push/release write permission on ipflixstream/ipflix-releasess."
+            throw "EFETV_GITHUB_TOKEN does not have push/release write permission on 3youemretube48-dot/efetvkaynak."
           }
           $defaultBranch = if ([string]::IsNullOrWhiteSpace($repoInfo.default_branch)) { "main" } else { [string]$repoInfo.default_branch }
 
           $isEmptyRepo = $false
           try {
-            $commits = Invoke-RestMethod -Uri "https://api.github.com/repos/ipflixstream/ipflix-releasess/commits?per_page=1" -Headers $headers -Method Get
+            $commits = Invoke-RestMethod -Uri "https://api.github.com/repos/3youemretube48-dot/efetvkaynak/commits?per_page=1" -Headers $headers -Method Get
             if (-not $commits -or $commits.Count -eq 0) {
               $isEmptyRepo = $true
             }
@@ -126,15 +126,15 @@ jobs:
           }
 
           if ($isEmptyRepo) {
-            Write-Host "ipflixstream/ipflix-releasess has no commits yet; creating initial public README.md on '$defaultBranch'..."
-            $readmeText = "# IPFLIX Official Releases`n`nPublic Windows and Android (Phone & TV) release artifacts for IPFLIX.`n"
+            Write-Host "3youemretube48-dot/efetvkaynak has no commits yet; creating initial README.md on '$defaultBranch'..."
+            $readmeText = "# EFETV Official Releases`n`nWindows and Android (Phone & TV) release artifacts for EFETV.`n"
             $readmeBase64 = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($readmeText))
             $initBody = @{
-              message = "chore: initialize public releases repository"
+              message = "chore: initialize releases repository"
               content = $readmeBase64
               branch = $defaultBranch
             } | ConvertTo-Json
-            Invoke-RestMethod -Uri "https://api.github.com/repos/ipflixstream/ipflix-releasess/contents/README.md" -Headers $headers -Method Put -Body $initBody -ContentType "application/json" | Out-Null
+            Invoke-RestMethod -Uri "https://api.github.com/repos/3youemretube48-dot/efetvkaynak/contents/README.md" -Headers $headers -Method Put -Body $initBody -ContentType "application/json" | Out-Null
           }
 
           "default_branch=$defaultBranch" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
@@ -295,11 +295,11 @@ jobs:
           if-no-files-found: error
 
   publish-android-release:
-    name: Attach Android APK(s) to Public Release (ipflixstream/ipflix-releasess)
+    name: Attach Android APK(s) to Release (3youemretube48-dot/efetvkaynak)
     needs: [build-android]
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout private source repository
+      - name: Checkout source repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js 22
@@ -313,9 +313,9 @@ jobs:
           name: ipflix-android-apks
           path: release
 
-      - name: Publish Android APK(s) & merged checksums to ipflixstream/ipflix-releasess
+      - name: Publish Android APK(s) & merged checksums to 3youemretube48-dot/efetvkaynak
         env:
-          PUBLIC_RELEASE_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN }}
+          EFETV_GITHUB_TOKEN: ${{ secrets.EFETV_GITHUB_TOKEN }}
           RELEASE_TAG: ${{ needs.build-android.outputs.tag }}
           ANDROID_RELEASE_TARGET: ${{ needs.build-android.outputs.target }}
           TARGET_COMMITISH: ${{ needs.build-android.outputs.default_branch }}

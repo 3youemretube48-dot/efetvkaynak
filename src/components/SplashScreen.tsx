@@ -89,12 +89,12 @@ export function SplashScreen({
       animate={exiting ? { opacity: 0, scale: 1.02 } : { opacity: 1, scale: 1 }}
       transition={{ duration: reducedMotion ? 0.12 : 0.42, ease: [0.22, 1, 0.36, 1] }}
       onClick={handleStageTap}
-      className="fixed inset-0 z-[100] bg-[#040507] flex flex-col items-center justify-center px-6 safe-area-top safe-area-bottom select-none overflow-hidden"
+      className="fixed inset-0 z-[100] bg-[#04070E] flex flex-col items-center justify-center px-6 safe-area-top safe-area-bottom select-none overflow-hidden"
       role="status"
       aria-live="polite"
-      aria-label="IPFLIX"
+      aria-label="EFE HDTV"
     >
-      {/* Stage 2: Soft crimson studio glow blooming gently from pure black */}
+      {/* Stage 2: Soft amber-gold studio glow blooming gently from deep midnight */}
       <motion.div
         aria-hidden="true"
         initial={{ opacity: 0, scale: 0.78 }}
@@ -105,7 +105,7 @@ export function SplashScreen({
           times: [0, 0.55, 1],
           ease: [0.22, 1, 0.36, 1],
         }}
-        className="pointer-events-none absolute w-[min(92vw,720px)] h-[min(56vh,420px)] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(229,9,20,0.22)_0%,rgba(229,9,20,0.06)_44%,rgba(4,5,7,0)_74%)]"
+        className="pointer-events-none absolute w-[min(92vw,720px)] h-[min(56vh,420px)] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,184,0,0.22)_0%,rgba(255,184,0,0.06)_44%,rgba(4,7,14,0)_74%)]"
       />
 
       {/* Subtle horizontal cinema beam hairline behind logo */}
@@ -119,10 +119,10 @@ export function SplashScreen({
           times: [0, 0.52, 1],
           ease: [0.16, 1, 0.3, 1],
         }}
-        className="pointer-events-none absolute w-[min(78vw,460px)] h-px bg-gradient-to-r from-transparent via-[#E50914]/80 to-transparent"
+        className="pointer-events-none absolute w-[min(78vw,460px)] h-px bg-gradient-to-r from-transparent via-[#FFB800]/80 to-transparent"
       />
 
-      {/* Stage 3 & 4: IPFLIX Logo reveal + GPU-composited metallic light sheen sweep */}
+      {/* Stage 3 & 4: EFE HDTV Logo reveal + GPU-composited metallic light sheen sweep */}
       <div className="relative z-10 flex flex-col items-center text-center max-w-full">
         <motion.div
           initial={{ opacity: 0, scale: 0.88, y: 8 }}
@@ -137,7 +137,7 @@ export function SplashScreen({
           <BrandMark size="xl" showSheen={!reducedMotion} />
         </motion.div>
 
-        {/* Signature crimson accent bar */}
+        {/* Signature amber-gold accent bar */}
         <motion.div
           aria-hidden="true"
           initial={{ scaleX: 0, opacity: 0 }}
@@ -147,7 +147,7 @@ export function SplashScreen({
             delay: 0.92,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="mt-5 w-24 sm:w-32 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#E50914] to-transparent"
+          className="mt-5 w-24 sm:w-32 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#FFB800] to-transparent"
         />
 
         {/* Slogan reveal */}

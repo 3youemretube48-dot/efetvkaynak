@@ -116,7 +116,7 @@ export function ProfileEditorModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-xl bg-[#12141B] border border-white/10 rounded-2xl shadow-2xl overflow-hidden my-auto"
+        className="w-full max-w-xl bg-[#0E1526] border border-white/10 rounded-2xl shadow-2xl overflow-hidden my-auto"
       >
         {/* Header */}
         <div className="px-6 py-5 border-b border-white/[0.08] flex items-center justify-between gap-4">
@@ -137,9 +137,9 @@ export function ProfileEditorModal({
           {/* Avatar Preview + Name */}
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
             <div className="relative shrink-0">
-              <ProfileAvatar avatarId={avatarId} name={name || 'IPFLIX'} size="lg" />
+              <ProfileAvatar avatarId={avatarId} name={name || 'EFE HDTV'} size="lg" />
               {pinEnabled && (
-                <div className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-[#08090D] border border-white/20 flex items-center justify-center text-white shadow">
+                <div className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-[#070B14] border border-white/20 flex items-center justify-center text-white shadow">
                   <Lock className="w-3.5 h-3.5" />
                 </div>
               )}
@@ -159,7 +159,7 @@ export function ProfileEditorModal({
                     setError(null);
                   }}
                   placeholder={t('profiles.namePlaceholder')}
-                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#08090D] border border-white/12 focus:border-[#E50914] focus:outline-none text-base sm:text-sm text-white placeholder:text-[#5B6273]"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-[#070B14] border border-white/12 focus:border-[#FFB800] focus:outline-none text-base sm:text-sm text-white placeholder:text-[#5B6273]"
                 />
               </div>
 
@@ -218,12 +218,12 @@ export function ProfileEditorModal({
                 aria-checked={isKids}
                 onClick={() => setIsKids((v) => !v)}
                 className={`relative w-11 h-6 rounded-full transition-colors shrink-0 mt-0.5 ${
-                  isKids ? 'bg-[#E50914]' : 'bg-white/15'
+                  isKids ? 'bg-[#FFB800]' : 'bg-white/15'
                 }`}
               >
                 <span
-                  className={`block w-4 h-4 rounded-full bg-white transition-transform ${
-                    isKids ? 'translate-x-6' : 'translate-x-1'
+                  className={`block w-4 h-4 rounded-full transition-transform ${
+                    isKids ? 'translate-x-6 bg-[#070B14]' : 'translate-x-1 bg-white'
                   }`}
                 />
               </button>
@@ -234,7 +234,7 @@ export function ProfileEditorModal({
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-sm font-semibold text-white flex items-center gap-2">
-                    <Shield className="w-4 h-4 text-[#E50914]" />
+                    <Shield className="w-4 h-4 text-[#FFB800]" />
                     <span>{t('profiles.pinToggleLabel')}</span>
                   </p>
                   <p className="text-xs text-[#9CA3B2] mt-0.5 leading-relaxed">
@@ -250,12 +250,12 @@ export function ProfileEditorModal({
                     setError(null);
                   }}
                   className={`relative w-11 h-6 rounded-full transition-colors shrink-0 mt-0.5 ${
-                    pinEnabled ? 'bg-[#E50914]' : 'bg-white/15'
+                    pinEnabled ? 'bg-[#FFB800]' : 'bg-white/15'
                   }`}
                 >
                   <span
-                    className={`block w-4 h-4 rounded-full bg-white transition-transform ${
-                      pinEnabled ? 'translate-x-6' : 'translate-x-1'
+                    className={`block w-4 h-4 rounded-full transition-transform ${
+                      pinEnabled ? 'translate-x-6 bg-[#070B14]' : 'translate-x-1 bg-white'
                     }`}
                   />
                 </button>
@@ -277,7 +277,7 @@ export function ProfileEditorModal({
                         setError(null);
                       }}
                       placeholder={t('profiles.pinPlaceholder')}
-                      className="w-full px-3.5 py-2.5 pr-10 rounded-lg bg-[#08090D] border border-white/15 focus:border-[#E50914] focus:outline-none text-base tracking-[0.45em] font-mono tabular-nums text-white"
+                      className="w-full px-3.5 py-2.5 pr-10 rounded-lg bg-[#070B14] border border-white/15 focus:border-[#FFB800] focus:outline-none text-base tracking-[0.45em] font-mono tabular-nums text-white"
                     />
                     <button
                       type="button"
@@ -299,7 +299,7 @@ export function ProfileEditorModal({
 
           {/* Delete Confirmation Bar (no window.confirm) */}
           {confirmDelete && editingProfile && onDelete && (
-            <div className="p-3.5 rounded-xl bg-[#E50914]/12 border border-[#E50914]/35 flex flex-wrap items-center justify-between gap-3">
+            <div className="p-3.5 rounded-xl bg-red-500/12 border border-red-500/35 flex flex-wrap items-center justify-between gap-3">
               <span className="text-xs text-red-100">
                 {t('profiles.deleteConfirm', { name: editingProfile.name })}
               </span>
@@ -317,7 +317,7 @@ export function ProfileEditorModal({
                     onDelete(editingProfile.id);
                     onClose();
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-[#E50914] hover:bg-[#F6121D] text-xs text-white font-semibold"
+                  className="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-xs text-white font-semibold"
                 >
                   {t('profiles.deleteProfile')}
                 </button>
@@ -331,7 +331,7 @@ export function ProfileEditorModal({
               <button
                 type="button"
                 onClick={() => setConfirmDelete(true)}
-                className="px-3.5 py-2 rounded-lg text-xs font-medium text-[#9CA3B2] hover:text-[#FF6B73] hover:bg-[#E50914]/10 inline-flex items-center gap-1.5 transition-colors"
+                className="px-3.5 py-2 rounded-lg text-xs font-medium text-[#9CA3B2] hover:text-red-300 hover:bg-red-500/10 inline-flex items-center gap-1.5 transition-colors"
               >
                 <Trash2 className="w-4 h-4" />
                 <span>{t('profiles.deleteProfile')}</span>
@@ -350,7 +350,7 @@ export function ProfileEditorModal({
               </button>
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-lg bg-[#E50914] hover:bg-[#F6121D] text-sm font-semibold text-white transition-colors"
+                className="px-5 py-2.5 rounded-lg bg-[#FFB800] hover:bg-[#FFC933] text-sm font-semibold text-[#070B14] transition-colors"
               >
                 {t('common.save')}
               </button>
@@ -446,7 +446,7 @@ export function PinPromptModal({ profile, onClose, onUnlocked }: PinPromptModalP
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-[#12141B] border border-white/10 rounded-2xl p-7 text-center shadow-2xl relative"
+        className="w-full max-w-md bg-[#0E1526] border border-white/10 rounded-2xl p-7 text-center shadow-2xl relative"
       >
         <button
           type="button"
@@ -460,7 +460,7 @@ export function PinPromptModal({ profile, onClose, onUnlocked }: PinPromptModalP
         <div className="flex flex-col items-center">
           <div className="relative mb-4">
             <ProfileAvatar avatarId={profile.avatarId} name={profile.name} size="md" className="!w-16 !h-16" />
-            <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#E50914] text-white flex items-center justify-center shadow">
+            <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#FFB800] text-[#070B14] flex items-center justify-center shadow">
               <Lock className="w-3.5 h-3.5" />
             </span>
           </div>
@@ -487,10 +487,10 @@ export function PinPromptModal({ profile, onClose, onUnlocked }: PinPromptModalP
                 onChange={(e) => handleChange(idx, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(idx, e)}
                 aria-label={`PIN ${idx + 1}`}
-                className={`w-14 h-16 rounded-xl bg-[#08090D] border text-center text-2xl font-mono tabular-nums text-white focus:outline-none transition-colors ${
+                className={`w-14 h-16 rounded-xl bg-[#070B14] border text-center text-2xl font-mono tabular-nums text-white focus:outline-none transition-colors ${
                   wrongPin
-                    ? 'border-[#E50914] ring-1 ring-[#E50914]/50'
-                    : 'border-white/15 focus:border-white'
+                    ? 'border-red-500 ring-1 ring-red-500/50'
+                    : 'border-white/15 focus:border-[#FFB800]'
                 }`}
               />
             ))}
@@ -585,26 +585,26 @@ export function ProfileGate({
   };
 
   return (
-    <div className="fixed inset-0 z-[60] bg-[#08090D] text-white flex flex-col overflow-y-auto overflow-x-clip safe-area-top safe-area-bottom">
+    <div className="fixed inset-0 z-[60] bg-[#070B14] text-white flex flex-col overflow-y-auto overflow-x-clip safe-area-top safe-area-bottom">
       {/* Subtle radial studio spotlight */}
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(229,9,20,0.09),transparent_58%)]" />
+      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(255,184,0,0.09),transparent_58%)]" />
 
       {/* Top Bar */}
       <header className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-4">
           <BrandMark size="md" />
-          <span className="hidden md:inline text-[10px] font-semibold tracking-[0.28em] text-white/40 uppercase border-l border-white/10 pl-4">
+          <span className="hidden md:inline text-[11px] font-medium tracking-wide text-white/55 border-l border-white/10 pl-4">
             {t('app.slogan')}
           </span>
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <div className="inline-flex items-center p-1 rounded-lg bg-[#12141B] border border-white/10">
+          <div className="inline-flex items-center p-1 rounded-lg bg-[#0E1526] border border-white/10">
             <button
               type="button"
               onClick={() => setLang('tr')}
               className={`min-h-[34px] px-2.5 py-1 rounded text-xs font-semibold transition-colors ${
-                lang === 'tr' ? 'bg-[#E50914] text-white' : 'text-[#9CA3B2] hover:text-white'
+                lang === 'tr' ? 'bg-[#FFB800] text-[#070B14]' : 'text-[#9CA3B2] hover:text-white'
               }`}
             >
               TR
@@ -613,7 +613,7 @@ export function ProfileGate({
               type="button"
               onClick={() => setLang('en')}
               className={`min-h-[34px] px-2.5 py-1 rounded text-xs font-semibold transition-colors ${
-                lang === 'en' ? 'bg-[#E50914] text-white' : 'text-[#9CA3B2] hover:text-white'
+                lang === 'en' ? 'bg-[#FFB800] text-[#070B14]' : 'text-[#9CA3B2] hover:text-white'
               }`}
             >
               EN
@@ -687,7 +687,7 @@ export function ProfileGate({
                     type="button"
                     disabled={recovering}
                     onClick={() => setConfirmSafeReset(true)}
-                    className="px-3.5 py-2 rounded-lg bg-[#E50914]/20 hover:bg-[#E50914] border border-[#E50914]/40 text-xs font-semibold text-white transition-colors"
+                    className="px-3.5 py-2 rounded-lg bg-red-500/20 hover:bg-red-600 border border-red-500/40 text-xs font-semibold text-white transition-colors"
                   >
                     {t('storage.vaultResetSafeBtn')}
                   </button>
@@ -714,7 +714,7 @@ export function ProfileGate({
                           setRecovering(false);
                         }
                       }}
-                      className="px-3.5 py-2 rounded-lg bg-[#E50914] hover:bg-[#F6121D] text-xs font-semibold text-white"
+                      className="px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-semibold text-white"
                     >
                       {t('common.confirm')}
                     </button>
@@ -726,7 +726,7 @@ export function ProfileGate({
         )}
 
         {pinNotice && (
-          <div className="mt-5 max-w-xl w-full rounded-xl bg-[#E50914]/15 border border-[#E50914]/40 px-4 py-3 text-xs text-red-100 text-center">
+          <div className="mt-5 max-w-xl w-full rounded-xl bg-red-500/15 border border-red-500/40 px-4 py-3 text-xs text-red-100 text-center">
             {pinNotice}
           </div>
         )}
@@ -749,8 +749,8 @@ export function ProfileGate({
                 <div
                   className={`relative rounded-xl transition-transform duration-200 ease-out group-hover:scale-105 group-focus-visible:scale-105 ${
                     isCurrent && !manageMode
-                      ? 'ring-2 ring-white/45 group-hover:ring-[#E50914] group-focus-visible:ring-[#E50914] group-focus-visible:shadow-[0_0_28px_-4px_rgba(229,9,20,0.55)]'
-                      : 'ring-2 ring-transparent group-hover:ring-white/80 group-focus-visible:ring-[#E50914] group-focus-visible:shadow-[0_0_28px_-4px_rgba(229,9,20,0.55)]'
+                      ? 'ring-2 ring-white/45 group-hover:ring-[#FFB800] group-focus-visible:ring-[#FFB800] group-focus-visible:shadow-[0_0_28px_-4px_rgba(255,184,0,0.55)]'
+                      : 'ring-2 ring-transparent group-hover:ring-white/80 group-focus-visible:ring-[#FFB800] group-focus-visible:shadow-[0_0_28px_-4px_rgba(255,184,0,0.55)]'
                   }`}
                 >
                   <ProfileAvatar
@@ -812,7 +812,7 @@ export function ProfileGate({
               }}
               className="group flex flex-col items-center gap-2.5 sm:gap-3 w-full max-w-[136px] sm:w-36 sm:max-w-none focus:outline-none active:scale-[0.98] transition-transform"
             >
-              <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-xl bg-[#12141B] border border-dashed border-white/20 group-hover:border-white/75 group-focus-visible:border-[#E50914] group-focus-visible:ring-2 group-focus-visible:ring-[#E50914] group-hover:bg-white/[0.06] flex items-center justify-center transition-transform duration-200 group-hover:scale-105 group-focus-visible:scale-105">
+              <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-xl bg-[#0E1526] border border-dashed border-white/20 group-hover:border-white/75 group-focus-visible:border-[#FFB800] group-focus-visible:ring-2 group-focus-visible:ring-[#FFB800] group-hover:bg-white/[0.06] flex items-center justify-center transition-transform duration-200 group-hover:scale-105 group-focus-visible:scale-105">
                 <Plus className="w-10 h-10 text-[#9CA3B2] group-hover:text-white group-focus-visible:text-white transition-colors" />
               </div>
               <p className="text-sm sm:text-base font-medium text-[#9CA3B2] group-hover:text-white group-focus-visible:text-white transition-colors">

@@ -60,7 +60,7 @@ async function fetchExistingReleaseMetadata(tag, token) {
     Authorization: `Bearer ${token}`,
     Accept: 'application/vnd.github+json',
     'X-GitHub-Api-Version': '2022-11-28',
-    'User-Agent': 'IPFLIX-Windows-Release-Checksums',
+    'User-Agent': 'EFETV-Windows-Release-Checksums',
   };
   try {
     const relResp = await fetch(
@@ -147,7 +147,7 @@ export async function runGenerateChecksums(rootDir = projectRoot) {
   }
 
   const releaseTag = String(process.env.RELEASE_TAG || '').trim();
-  const token = String(process.env.PUBLIC_RELEASE_TOKEN || '').trim();
+  const token = String(process.env.EFETV_GITHUB_TOKEN || '').trim();
   const { existingSumsText, existingManifest } = await fetchExistingReleaseMetadata(releaseTag, token);
 
   const mergedSumsText = mergeSha256Sums(existingSumsText, localChecksums);

@@ -60,32 +60,32 @@ test('electron-builder.yml preserves appId, userData safety, and Public GitHub p
   assert.match(yml, /^productName:\s*IPFLIX/m);
   assert.match(yml, /deleteAppDataOnUninstall:\s*false/);
   assert.match(yml, /provider:\s*github/);
-  assert.match(yml, /owner:\s*ipflixstream/);
-  assert.match(yml, /repo:\s*ipflix-releasess(?:\s|$)/);
+  assert.match(yml, /owner:\s*3youemretube48-dot/);
+  assert.match(yml, /repo:\s*efetvkaynak(?:\s|$)/);
   assert.match(yml, /target:\s*nsis/);
   assert.match(yml, /createDesktopShortcut:\s*always/);
   assert.match(yml, /createStartMenuShortcut:\s*true/);
   assert.match(yml, /include:\s*electron\/nsis-hooks\.nsh/);
-  assert.equal(appVer.GITHUB_OWNER, 'ipflixstream');
-  assert.equal(appVer.GITHUB_REPO, 'ipflix-releasess');
+  assert.equal(appVer.GITHUB_OWNER, '3youemretube48-dot');
+  assert.equal(appVer.GITHUB_REPO, 'efetvkaynak');
   assert.equal(
     appVer.GITHUB_RELEASES_API,
-    'https://api.github.com/repos/ipflixstream/ipflix-releasess/releases?per_page=100'
+    'https://api.github.com/repos/3youemretube48-dot/efetvkaynak/releases?per_page=100'
   );
   assert.equal(
     appVer.GITHUB_RELEASES_PAGE,
-    'https://github.com/ipflixstream/ipflix-releasess/releases'
+    'https://github.com/3youemretube48-dot/efetvkaynak/releases'
   );
 
   const releaseWorkflow = fs.readFileSync(
     path.join(ROOT_DIR, '.github', 'workflows', 'release-windows.yml'),
     'utf8'
   );
-  assert.match(releaseWorkflow, /https:\/\/api\.github\.com\/repos\/ipflixstream\/ipflix-releasess/);
-  assert.match(releaseWorkflow, /repository:\s*ipflixstream\/ipflix-releasess/);
+  assert.match(releaseWorkflow, /https:\/\/api\.github\.com\/repos\/3youemretube48-dot\/efetvkaynak/);
+  assert.match(releaseWorkflow, /repository:\s*3youemretube48-dot\/efetvkaynak/);
   assert.match(releaseWorkflow, /target_commitish:\s*\$\{\{\s*steps\.release_repo\.outputs\.default_branch\s*\}\}/);
-  assert.match(releaseWorkflow, /repos\/ipflixstream\/ipflix-releasess\/contents\/README\.md/);
-  assert.match(releaseWorkflow, /secrets\.PUBLIC_RELEASE_TOKEN/);
+  assert.match(releaseWorkflow, /repos\/3youemretube48-dot\/efetvkaynak\/contents\/README\.md/);
+  assert.match(releaseWorkflow, /secrets\.EFETV_GITHUB_TOKEN/);
   assert.match(releaseWorkflow, /release\/IPFlix-Windows-Setup\.exe/);
   assert.match(releaseWorkflow, /release\/latest\.yml/);
   assert.match(releaseWorkflow, /release\/SHA256SUMS\.txt/);
@@ -135,14 +135,14 @@ test('releaseParser compares SemVer, validates GitHub hosts, and verifies SHA-25
   assert.equal(appVer.compareSemver('0.9.9', '1.0.0'), -1);
 
   assert.equal(
-    mod.isAllowedGitHubUrl('https://github.com/ipflixstream/ipflix-releasess/releases/download/v1.0.1/IPFlix-Windows-Setup.exe'),
+    mod.isAllowedGitHubUrl('https://github.com/3youemretube48-dot/efetvkaynak/releases/download/v1.0.1/IPFlix-Windows-Setup.exe'),
     true
   );
   assert.equal(
     mod.isAllowedGitHubUrl('https://objects.githubusercontent.com/github-production-release-asset/foo.exe'),
     true
   );
-  assert.equal(mod.isAllowedGitHubUrl('http://github.com/ipflixstream/ipflix-releasess/foo.exe'), false);
+  assert.equal(mod.isAllowedGitHubUrl('http://github.com/3youemretube48-dot/efetvkaynak/foo.exe'), false);
   assert.equal(mod.isAllowedGitHubUrl('https://evil.example.com/IPFlix-Windows-Setup.exe'), false);
 
   const validHash = 'a'.repeat(64);
@@ -162,12 +162,12 @@ test('releaseParser compares SemVer, validates GitHub hosts, and verifies SHA-25
         draft: false,
         prerelease: false,
         published_at: '2026-11-21T12:00:00Z',
-        html_url: 'https://github.com/ipflixstream/ipflix-releasess/releases/tag/v1.0.1',
+        html_url: 'https://github.com/3youemretube48-dot/efetvkaynak/releases/tag/v1.0.1',
         assets: [
           {
             name: 'IPFlix-Windows-Setup.exe',
             browser_download_url:
-              'https://github.com/ipflixstream/ipflix-releasess/releases/download/v1.0.1/IPFlix-Windows-Setup.exe',
+              'https://github.com/3youemretube48-dot/efetvkaynak/releases/download/v1.0.1/IPFlix-Windows-Setup.exe',
             size: 95_000_000,
           },
         ],
@@ -195,18 +195,18 @@ test('releaseParser strictly separates Mobile-only and Windows releases across s
     draft: false,
     prerelease: false,
     published_at: '2026-11-24T16:32:08Z',
-    html_url: 'https://github.com/ipflixstream/ipflix-releasess/releases/tag/v1.0.6',
+    html_url: 'https://github.com/3youemretube48-dot/efetvkaynak/releases/tag/v1.0.6',
     assets: [
       {
         name: 'IPFlix-Android-Phone.apk',
         browser_download_url:
-          'https://github.com/ipflixstream/ipflix-releasess/releases/download/v1.0.6/IPFlix-Android-Phone.apk',
+          'https://github.com/3youemretube48-dot/efetvkaynak/releases/download/v1.0.6/IPFlix-Android-Phone.apk',
         size: 8_317_280,
       },
       {
         name: 'IPFlix-Android-TV.apk',
         browser_download_url:
-          'https://github.com/ipflixstream/ipflix-releasess/releases/download/v1.0.6/IPFlix-Android-TV.apk',
+          'https://github.com/3youemretube48-dot/efetvkaynak/releases/download/v1.0.6/IPFlix-Android-TV.apk',
         size: 8_317_390,
       },
     ],
@@ -219,18 +219,18 @@ test('releaseParser strictly separates Mobile-only and Windows releases across s
     draft: false,
     prerelease: false,
     published_at: '2026-11-25T11:45:01Z',
-    html_url: 'https://github.com/ipflixstream/ipflix-releasess/releases/tag/v1.0.5',
+    html_url: 'https://github.com/3youemretube48-dot/efetvkaynak/releases/tag/v1.0.5',
     assets: [
       {
         name: 'IPFlix-Windows-Setup.exe',
         browser_download_url:
-          'https://github.com/ipflixstream/ipflix-releasess/releases/download/v1.0.5/IPFlix-Windows-Setup.exe',
+          'https://github.com/3youemretube48-dot/efetvkaynak/releases/download/v1.0.5/IPFlix-Windows-Setup.exe',
         size: 186_671_891,
       },
       {
         name: 'IPFlix-Android-Phone.apk',
         browser_download_url:
-          'https://github.com/ipflixstream/ipflix-releasess/releases/download/v1.0.5/IPFlix-Android-Phone.apk',
+          'https://github.com/3youemretube48-dot/efetvkaynak/releases/download/v1.0.5/IPFlix-Android-Phone.apk',
         size: 8_314_083,
       },
     ],
@@ -286,7 +286,7 @@ test('releaseParser strictly separates Mobile-only and Windows releases across s
       {
         name: 'IPFlix-Windows-Setup.exe',
         browser_download_url:
-          'https://github.com/ipflixstream/ipflix-releasess/releases/download/v1.0.7/IPFlix-Windows-Setup.exe',
+          'https://github.com/3youemretube48-dot/efetvkaynak/releases/download/v1.0.7/IPFlix-Windows-Setup.exe',
         size: 187_000_000,
       },
     ],
@@ -338,7 +338,7 @@ test('releaseParser strictly separates Mobile-only and Windows releases across s
       {
         name: 'IPFlix-Android-Phone.apk',
         browser_download_url:
-          'https://github.com/ipflixstream/ipflix-releasess/releases/download/v1.0.7-android/IPFlix-Android-Phone.apk',
+          'https://github.com/3youemretube48-dot/efetvkaynak/releases/download/v1.0.7-android/IPFlix-Android-Phone.apk',
         size: 9_100_000,
       },
     ],
@@ -422,7 +422,7 @@ test('Windows release checksum merger preserves Mobile hashes and ElectronUpdate
 
   const srv = http.createServer((req, res) => {
     const reqUrl = new URL(req.url || '/', 'http://127.0.0.1');
-    if (reqUrl.pathname === '/repos/ipflixstream/ipflix-releasess/releases') {
+    if (reqUrl.pathname === '/repos/3youemretube48-dot/efetvkaynak/releases') {
       assert.equal(reqUrl.searchParams.get('per_page'), '100');
       if (forceApiRateLimit) {
         res.writeHead(403, { 'Content-Type': 'application/json' });
@@ -441,13 +441,13 @@ test('Windows release checksum merger preserves Mobile hashes and ElectronUpdate
               {
                 name: 'IPFlix-Android-Phone.apk',
                 browser_download_url:
-                  'https://github.com/ipflixstream/ipflix-releasess/releases/download/v1.0.6/IPFlix-Android-Phone.apk',
+                  'https://github.com/3youemretube48-dot/efetvkaynak/releases/download/v1.0.6/IPFlix-Android-Phone.apk',
                 size: 8_317_280,
               },
               {
                 name: 'ipflix-release.json',
                 browser_download_url:
-                  'https://github.com/ipflixstream/ipflix-releasess/releases/download/v1.0.6/ipflix-release.json',
+                  'https://github.com/3youemretube48-dot/efetvkaynak/releases/download/v1.0.6/ipflix-release.json',
               },
             ],
           },
@@ -460,18 +460,18 @@ test('Windows release checksum merger preserves Mobile hashes and ElectronUpdate
               {
                 name: 'IPFlix-Windows-Setup.exe',
                 browser_download_url:
-                  'https://github.com/ipflixstream/ipflix-releasess/releases/download/v1.0.5/IPFlix-Windows-Setup.exe',
+                  'https://github.com/3youemretube48-dot/efetvkaynak/releases/download/v1.0.5/IPFlix-Windows-Setup.exe',
                 size: fakeInstallerBytes.length,
               },
               {
                 name: 'IPFlix-Windows-Setup.exe.sha256',
                 browser_download_url:
-                  'https://github.com/ipflixstream/ipflix-releasess/releases/download/v1.0.5/IPFlix-Windows-Setup.exe.sha256',
+                  'https://github.com/3youemretube48-dot/efetvkaynak/releases/download/v1.0.5/IPFlix-Windows-Setup.exe.sha256',
               },
               {
                 name: 'latest.yml',
                 browser_download_url:
-                  'https://github.com/ipflixstream/ipflix-releasess/releases/download/v1.0.5/latest.yml',
+                  'https://github.com/3youemretube48-dot/efetvkaynak/releases/download/v1.0.5/latest.yml',
               },
             ],
           },
@@ -480,22 +480,22 @@ test('Windows release checksum merger preserves Mobile hashes and ElectronUpdate
       return;
     }
 
-    if (reqUrl.pathname === '/ipflixstream/ipflix-releasess/releases.atom') {
+    if (reqUrl.pathname === '/3youemretube48-dot/efetvkaynak/releases.atom') {
       res.writeHead(200, { 'Content-Type': 'application/atom+xml' });
       res.end(`<?xml version="1.0" encoding="UTF-8"?><feed>
-        <entry><link href="https://github.com/ipflixstream/ipflix-releasess/releases/tag/v1.0.6"/></entry>
-        <entry><link href="https://github.com/ipflixstream/ipflix-releasess/releases/tag/v1.0.5"/></entry>
+        <entry><link href="https://github.com/3youemretube48-dot/efetvkaynak/releases/tag/v1.0.6"/></entry>
+        <entry><link href="https://github.com/3youemretube48-dot/efetvkaynak/releases/tag/v1.0.5"/></entry>
       </feed>`);
       return;
     }
 
-    if (reqUrl.pathname === '/ipflixstream/ipflix-releasess/releases/download/v1.0.5/latest.yml') {
+    if (reqUrl.pathname === '/3youemretube48-dot/efetvkaynak/releases/download/v1.0.5/latest.yml') {
       res.writeHead(200, { 'Content-Type': 'text/yaml' });
       res.end('version: 1.0.5\npath: IPFlix-Windows-Setup.exe\n');
       return;
     }
 
-    if (reqUrl.pathname === '/ipflixstream/ipflix-releasess/releases/download/v1.0.6/ipflix-release.json') {
+    if (reqUrl.pathname === '/3youemretube48-dot/efetvkaynak/releases/download/v1.0.6/ipflix-release.json') {
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ version: '1.0.6', versionCode: 10006, checksums: {} }));
       return;
@@ -503,7 +503,7 @@ test('Windows release checksum merger preserves Mobile hashes and ElectronUpdate
 
     if (
       reqUrl.pathname ===
-      '/ipflixstream/ipflix-releasess/releases/download/v1.0.5/IPFlix-Windows-Setup.exe.sha256'
+      '/3youemretube48-dot/efetvkaynak/releases/download/v1.0.5/IPFlix-Windows-Setup.exe.sha256'
     ) {
       res.writeHead(200, { 'Content-Type': 'text/plain' });
       res.end(`${expectedExeHash}  IPFlix-Windows-Setup.exe\n`);
@@ -512,7 +512,7 @@ test('Windows release checksum merger preserves Mobile hashes and ElectronUpdate
 
     if (
       reqUrl.pathname ===
-      '/ipflixstream/ipflix-releasess/releases/download/v1.0.5/IPFlix-Windows-Setup.exe'
+      '/3youemretube48-dot/efetvkaynak/releases/download/v1.0.5/IPFlix-Windows-Setup.exe'
     ) {
       res.writeHead(302, {
         Location: 'https://release-assets.githubusercontent.com/github-production-release-asset/IPFlix-Windows-Setup.exe',
@@ -630,7 +630,7 @@ test('Windows release checksum merger preserves Mobile hashes and ElectronUpdate
       storageManager: mockStorage,
       currentVersion: '1.0.4',
       updatesTempDir: path.join(tmpDir, 'updates'),
-      releasesApiUrl: 'https://api.github.com/repos/ipflixstream/ipflix-releasess/releases?per_page=100',
+      releasesApiUrl: 'https://api.github.com/repos/3youemretube48-dot/efetvkaynak/releases?per_page=100',
       useElectronUpdater: true,
     });
 

@@ -14,7 +14,7 @@ export function parseStrictSemver(raw) {
 }
 
 /**
- * Independent parser for Android release tags on ipflixstream/ipflix-releasess.
+ * Independent parser for Android release tags on 3youemretube48-dot/efetvkaynak.
  * Completely decoupled from Windows SemVer normalization in src/config/appVersion.ts.
  *
  * Accepted release tag formats:

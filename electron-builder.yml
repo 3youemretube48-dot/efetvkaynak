@@ -9,8 +9,8 @@ directories:
 
 publish:
   - provider: github
-    owner: ipflixstream
-    repo: ipflix-releasess
+    owner: 3youemretube48-dot
+    repo: efetvkaynak
     releaseType: release
 
 # Keep app.asar lean and strictly free of .env secrets, dev tooling, or source files

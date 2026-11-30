@@ -150,7 +150,7 @@ export function HeroShowcase({
     setActiveIndex((prev) => (prev + 1) % heroPool.length);
   };
 
-  const heroTitle = activeHero ? cleanMediaTitle(activeHero.item.name) : 'IPFLIX';
+  const heroTitle = activeHero ? cleanMediaTitle(activeHero.item.name) : 'EFE HDTV';
 
   const heroBackdrop =
     activeHero?.kind === 'movie'
@@ -228,7 +228,7 @@ export function HeroShowcase({
           setPaused(false);
         }
       }}
-      className="relative w-full min-h-[400px] sm:min-h-[520px] lg:min-h-[590px] xl:min-h-[640px] [@media(max-height:500px)]:min-h-[300px] flex items-end overflow-hidden bg-[#08090D]"
+      className="relative w-full min-h-[400px] sm:min-h-[520px] lg:min-h-[590px] xl:min-h-[640px] [@media(max-height:500px)]:min-h-[300px] flex items-end overflow-hidden bg-[#070B14]"
     >
       {/* Smooth crossfading cinematic backdrop */}
       <div className="absolute inset-0">
@@ -255,8 +255,8 @@ export function HeroShowcase({
         </AnimatePresence>
 
         {/* Precision editorial scrims for razor-sharp typography legibility */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#08090D] via-[#08090D]/72 to-transparent" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08090D] via-[#08090D]/40 to-[#08090D]/25" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#070B14] via-[#070B14]/72 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/40 to-[#070B14]/25" />
       </div>
 
       {/* Foreground Content + Rotation Controls */}
@@ -295,7 +295,7 @@ export function HeroShowcase({
                       else if (activeHero.kind === 'series') onPlaySeriesDirect(activeHero.item);
                       else onPlayChannel(activeHero.item);
                     }}
-                    className="min-h-[44px] px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg bg-[#E50914] hover:bg-[#F6121D] active:scale-[0.98] text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#E50914]/25 whitespace-nowrap"
+                    className="min-h-[44px] px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg bg-[#FFB800] hover:bg-[#FFC933] active:scale-[0.98] text-[#070B14] text-sm font-bold inline-flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#FFB800]/25 whitespace-nowrap"
                   >
                     <Play className="w-4 h-4 fill-current shrink-0" />
                     <span>{t('home.watchNow')}</span>
@@ -323,12 +323,12 @@ export function HeroShowcase({
                     aria-label={heroIsFav ? t('common.removeFavorite') : t('common.favoriteAdd')}
                     className={`min-h-[44px] min-w-[44px] px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-lg border text-sm font-medium inline-flex items-center justify-center gap-2 transition-all active:scale-[0.98] whitespace-nowrap ${
                       heroIsFav
-                        ? 'bg-[#E50914]/15 border-[#E50914] text-white'
+                        ? 'bg-[#FFB800]/15 border-[#FFB800] text-white'
                         : 'bg-black/45 border-white/20 text-white/85 hover:bg-white/10'
                     }`}
                   >
                     <Heart
-                      className={`w-4 h-4 shrink-0 ${heroIsFav ? 'fill-[#E50914] text-[#E50914]' : ''}`}
+                      className={`w-4 h-4 shrink-0 ${heroIsFav ? 'fill-[#FFB800] text-[#FFB800]' : ''}`}
                     />
                     <span className="hidden sm:inline">
                       {heroIsFav ? t('common.favoriteAdded') : t('common.favoriteAdd')}
@@ -340,7 +340,7 @@ export function HeroShowcase({
                   type="button"
                   data-focusable="true"
                   onClick={onOpenAddPlaylist}
-                  className="min-h-[44px] px-6 py-3 rounded-lg bg-[#E50914] hover:bg-[#F6121D] active:scale-[0.98] text-white text-sm font-bold inline-flex items-center gap-2.5 transition-all"
+                  className="min-h-[44px] px-6 py-3 rounded-lg bg-[#FFB800] hover:bg-[#FFC933] active:scale-[0.98] text-[#070B14] text-sm font-bold inline-flex items-center gap-2.5 transition-all"
                 >
                   <Plus className="w-4 h-4" />
                   {t('home.connectSource')}
@@ -369,7 +369,7 @@ export function HeroShowcase({
                     <span
                       className={`block h-1 rounded-full transition-all duration-300 ${
                         isActive
-                          ? 'w-7 bg-[#E50914]'
+                          ? 'w-7 bg-[#FFB800]'
                           : 'w-2.5 bg-white/30 hover:bg-white/60'
                       }`}
                     />

@@ -4,24 +4,24 @@
   --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-obsidian: #08090D;
-  --color-charcoal: #12141B;
-  --color-surface: #181B24;
-  --color-surface-hover: #212533;
-  --color-crimson: #E50914;
-  --color-crimson-hover: #F6121D;
+  --color-obsidian: #070B14;
+  --color-charcoal: #0E1526;
+  --color-surface: #141D31;
+  --color-surface-hover: #1B2640;
+  --color-amber-gold: #FFB800;
+  --color-amber-gold-hover: #FFC933;
 }
 
 @layer base {
   html {
-    background-color: #08090D;
+    background-color: #070B14;
     color: #F5F7FA;
     font-family: var(--font-sans);
     color-scheme: dark;
   }
 
   body {
-    background-color: #08090D;
+    background-color: #070B14;
     color: #F5F7FA;
     overflow-x: clip;
     -webkit-tap-highlight-color: transparent;
@@ -42,7 +42,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #E50914;
+    outline: 2px solid #FFB800;
     outline-offset: 2px;
   }
 }
@@ -50,9 +50,9 @@
 /* Enhanced Android TV & keyboard focus presentation */
 .tv-focus-mode :focus-visible,
 .tv-focus-mode [data-focusable="true"]:focus {
-  outline: 3px solid #E50914;
+  outline: 3px solid #FFB800;
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px rgba(229, 9, 20, 0.28), 0 14px 32px -8px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 0 0 6px rgba(255, 184, 0, 0.28), 0 14px 32px -8px rgba(0, 0, 0, 0.75);
   transform: scale(1.025);
   z-index: 20;
 }
@@ -73,7 +73,7 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* GPU-composited metallic sheen sweep for IPFLIX launch animation */
+/* GPU-composited metallic sheen sweep for EFE HDTV launch animation */
 @keyframes ipflix-sheen-pass {
   0% {
     transform: translateX(-160%) skewX(-22deg);
@@ -105,7 +105,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #08090D;
+  background: #070B14;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -140,7 +140,7 @@
   }
 }
 
-/* Transparent diagonal tiled IPFLIX playback watermark overlay */
+/* Transparent diagonal tiled EFE HDTV playback watermark overlay */
 .ipflix-video-watermark {
   position: absolute;
   inset: 0;
@@ -183,7 +183,7 @@
   transform: rotate(-30deg);
   transform-origin: center center;
   background: transparent;
-  color: var(--color-crimson, #E50914);
+  color: var(--color-amber-gold, #FFB800);
   opacity: 0.19;
   font-family: var(--font-display);
   font-weight: 800;

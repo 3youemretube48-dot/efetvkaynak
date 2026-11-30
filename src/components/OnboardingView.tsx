@@ -423,7 +423,7 @@ export function OnboardingView({
       : '';
 
   return (
-    <div className="relative min-h-[100dvh] w-full bg-[#08090D] text-white flex flex-col overflow-x-clip safe-area-top safe-area-bottom">
+    <div className="relative min-h-[100dvh] w-full bg-[#070B14] text-white flex flex-col overflow-x-clip safe-area-top safe-area-bottom">
       {/* Full-bleed cinema backdrop with measured dark scrim */}
       <div className="fixed inset-0 pointer-events-none select-none overflow-hidden">
         <img
@@ -431,26 +431,26 @@ export function OnboardingView({
           alt=""
           className="w-full h-full object-cover opacity-35 scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#08090D]/85 via-[#08090D]/75 to-[#08090D]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(229,9,20,0.14),transparent_60%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#070B14]/85 via-[#070B14]/75 to-[#070B14]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,184,0,0.14),transparent_60%)]" />
       </div>
 
       {/* Top Navigation Header */}
       <header className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
         <div className="flex items-center gap-4 min-w-0">
           <BrandMark size="md" />
-          <span className="hidden md:inline text-[10px] font-semibold tracking-[0.28em] text-white/40 uppercase border-l border-white/10 pl-4">
+          <span className="hidden md:inline text-[11px] font-medium tracking-wide text-white/55 border-l border-white/10 pl-4">
             {t('app.slogan')}
           </span>
         </div>
 
-        <div className="inline-flex items-center p-1 rounded-lg bg-[#12141B]/90 border border-white/10 shrink-0">
+        <div className="inline-flex items-center p-1 rounded-lg bg-[#0E1526]/90 border border-white/10 shrink-0">
           <button
             type="button"
             onClick={() => setLang('tr')}
             className={`min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
               lang === 'tr'
-                ? 'bg-[#E50914] text-white'
+                ? 'bg-[#FFB800] text-[#070B14]'
                 : 'text-[#9CA3B2] hover:text-white'
             }`}
           >
@@ -461,7 +461,7 @@ export function OnboardingView({
             onClick={() => setLang('en')}
             className={`min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
               lang === 'en'
-                ? 'bg-[#E50914] text-white'
+                ? 'bg-[#FFB800] text-[#070B14]'
                 : 'text-[#9CA3B2] hover:text-white'
             }`}
           >
@@ -472,7 +472,7 @@ export function OnboardingView({
 
       {/* Center Onboarding Card */}
       <main className="relative z-10 flex-1 flex items-center justify-center px-3.5 sm:px-6 py-4 sm:py-10">
-        <div className="w-full max-w-[540px] bg-[#12141B]/92 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl shadow-black/75 overflow-hidden">
+        <div className="w-full max-w-[540px] bg-[#0E1526]/92 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl shadow-black/75 overflow-hidden">
           <div className="p-5 sm:p-8">
             <div className="mb-5 sm:mb-6">
               <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
@@ -484,7 +484,7 @@ export function OnboardingView({
             </div>
 
             {/* Source Type Segmented Tabs (Stack icon+label cleanly on narrow 360px phones) */}
-            <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#08090D] border border-white/[0.07] mb-5 sm:mb-6">
+            <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#070B14] border border-white/[0.07] mb-5 sm:mb-6">
               <button
                 type="button"
                 onClick={() => {
@@ -493,7 +493,7 @@ export function OnboardingView({
                 }}
                 className={`min-h-[44px] py-2 px-1.5 sm:px-2.5 rounded-lg text-[11px] sm:text-sm font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition-colors text-center leading-tight ${
                   tab === 'xtream'
-                    ? 'bg-[#E50914] text-white'
+                    ? 'bg-[#FFB800] text-[#070B14]'
                     : 'text-[#9CA3B2] hover:text-white'
                 }`}
               >
@@ -508,7 +508,7 @@ export function OnboardingView({
                 }}
                 className={`min-h-[44px] py-2 px-1.5 sm:px-2.5 rounded-lg text-[11px] sm:text-sm font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition-colors text-center leading-tight ${
                   tab === 'm3u_url'
-                    ? 'bg-[#E50914] text-white'
+                    ? 'bg-[#FFB800] text-[#070B14]'
                     : 'text-[#9CA3B2] hover:text-white'
                 }`}
               >
@@ -523,7 +523,7 @@ export function OnboardingView({
                 }}
                 className={`min-h-[44px] py-2 px-1.5 sm:px-2.5 rounded-lg text-[11px] sm:text-sm font-semibold flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition-colors text-center leading-tight ${
                   tab === 'm3u_file'
-                    ? 'bg-[#E50914] text-white'
+                    ? 'bg-[#FFB800] text-[#070B14]'
                     : 'text-[#9CA3B2] hover:text-white'
                 }`}
               >
@@ -548,7 +548,7 @@ export function OnboardingView({
                         onChange={(e) => handleServerUrlChange(e.target.value)}
                         placeholder={t('onboarding.serverPlaceholder')}
                         autoComplete="off"
-                        className="w-full min-h-[46px] pl-10 pr-3.5 py-3 rounded-lg bg-[#08090D] border border-white/12 focus:border-[#E50914] focus:outline-none text-base sm:text-sm text-white font-mono placeholder:text-[#5B6273]"
+                        className="w-full min-h-[46px] pl-10 pr-3.5 py-3 rounded-lg bg-[#070B14] border border-white/12 focus:border-[#FFB800] focus:outline-none text-base sm:text-sm text-white font-mono placeholder:text-[#5B6273]"
                       />
                     </div>
                   </div>
@@ -567,7 +567,7 @@ export function OnboardingView({
                         }}
                         placeholder={t('onboarding.usernamePlaceholder')}
                         autoComplete="off"
-                        className="w-full min-h-[46px] px-3.5 py-3 rounded-lg bg-[#08090D] border border-white/12 focus:border-[#E50914] focus:outline-none text-base sm:text-sm text-white placeholder:text-[#5B6273]"
+                        className="w-full min-h-[46px] px-3.5 py-3 rounded-lg bg-[#070B14] border border-white/12 focus:border-[#FFB800] focus:outline-none text-base sm:text-sm text-white placeholder:text-[#5B6273]"
                       />
                     </div>
                     <div>
@@ -583,7 +583,7 @@ export function OnboardingView({
                         }}
                         placeholder={t('onboarding.passwordPlaceholder')}
                         autoComplete="off"
-                        className="w-full min-h-[46px] px-3.5 py-3 rounded-lg bg-[#08090D] border border-white/12 focus:border-[#E50914] focus:outline-none text-base sm:text-sm text-white placeholder:text-[#5B6273]"
+                        className="w-full min-h-[46px] px-3.5 py-3 rounded-lg bg-[#070B14] border border-white/12 focus:border-[#FFB800] focus:outline-none text-base sm:text-sm text-white placeholder:text-[#5B6273]"
                       />
                     </div>
                   </div>
@@ -601,7 +601,7 @@ export function OnboardingView({
                     onChange={(e) => setM3uUrl(e.target.value)}
                     placeholder={t('onboarding.m3uUrlPlaceholder')}
                     autoComplete="off"
-                    className="w-full min-h-[46px] px-3.5 py-3 rounded-lg bg-[#08090D] border border-white/12 focus:border-[#E50914] focus:outline-none text-base sm:text-sm text-white font-mono placeholder:text-[#5B6273]"
+                    className="w-full min-h-[46px] px-3.5 py-3 rounded-lg bg-[#070B14] border border-white/12 focus:border-[#FFB800] focus:outline-none text-base sm:text-sm text-white font-mono placeholder:text-[#5B6273]"
                   />
                 </div>
               )}
@@ -611,7 +611,7 @@ export function OnboardingView({
                   <label className="block text-xs font-medium text-[#B8BFCC] mb-1.5">
                     {t('onboarding.m3uFileLabel')}
                   </label>
-                  <label className="flex flex-col items-center justify-center border border-dashed border-white/20 hover:border-[#E50914] rounded-xl py-7 px-4 bg-[#08090D] cursor-pointer transition-colors text-center">
+                  <label className="flex flex-col items-center justify-center border border-dashed border-white/20 hover:border-[#FFB800] rounded-xl py-7 px-4 bg-[#070B14] cursor-pointer transition-colors text-center">
                     <Upload className="w-6 h-6 text-[#9CA3B2] mb-2" />
                     <span className="text-sm font-medium text-white">
                       {m3uFileName || t('onboarding.m3uFilePick')}
@@ -657,7 +657,7 @@ export function OnboardingView({
                         value={playlistName}
                         onChange={(e) => setPlaylistName(e.target.value)}
                         placeholder={t('onboarding.playlistNamePlaceholder')}
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#08090D] border border-white/10 focus:border-[#E50914] focus:outline-none text-sm text-white placeholder:text-[#5B6273]"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#070B14] border border-white/10 focus:border-[#FFB800] focus:outline-none text-sm text-white placeholder:text-[#5B6273]"
                       />
                     </div>
 
@@ -672,7 +672,7 @@ export function OnboardingView({
                             onChange={(e) =>
                               setLiveFormat(e.target.value as 'auto' | 'm3u8' | 'ts')
                             }
-                            className="w-full px-3 py-2.5 rounded-lg bg-[#08090D] border border-white/10 focus:border-[#E50914] focus:outline-none text-sm text-white"
+                            className="w-full px-3 py-2.5 rounded-lg bg-[#070B14] border border-white/10 focus:border-[#FFB800] focus:outline-none text-sm text-white"
                           >
                             <option value="auto">{t('onboarding.liveFormatAuto')}</option>
                             <option value="m3u8">{t('onboarding.liveFormatHls')}</option>
@@ -690,7 +690,7 @@ export function OnboardingView({
                           value={epgUrl}
                           onChange={(e) => setEpgUrl(e.target.value)}
                           placeholder={t('onboarding.epgPlaceholder')}
-                          className="w-full px-3 py-2.5 rounded-lg bg-[#08090D] border border-white/10 focus:border-[#E50914] focus:outline-none text-sm text-white font-mono placeholder:text-[#5B6273]"
+                          className="w-full px-3 py-2.5 rounded-lg bg-[#070B14] border border-white/10 focus:border-[#FFB800] focus:outline-none text-sm text-white font-mono placeholder:text-[#5B6273]"
                         />
                       </div>
                     </div>
@@ -702,7 +702,7 @@ export function OnboardingView({
                       <select
                         value={userAgent}
                         onChange={(e) => setUserAgent(e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-lg bg-[#08090D] border border-white/10 focus:border-[#E50914] focus:outline-none text-sm text-white"
+                        className="w-full px-3 py-2.5 rounded-lg bg-[#070B14] border border-white/10 focus:border-[#FFB800] focus:outline-none text-sm text-white"
                       >
                         {USER_AGENT_PROFILES.map((p) => (
                           <option key={p.value} value={p.value}>
@@ -730,8 +730,8 @@ export function OnboardingView({
 
               {/* Error Feedback */}
               {error && (
-                <div className="p-3.5 rounded-xl bg-[#E50914]/12 border border-[#E50914]/35 flex items-start gap-2.5 text-xs text-red-200">
-                  <AlertCircle className="w-4 h-4 text-[#E50914] shrink-0 mt-0.5" />
+                <div className="p-3.5 rounded-xl bg-red-500/12 border border-red-500/35 flex items-start gap-2.5 text-xs text-red-200">
+                  <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
                   <span>{error}</span>
                 </div>
               )}
@@ -741,7 +741,7 @@ export function OnboardingView({
                 <div className="space-y-2 pt-1">
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-white/90 inline-flex items-center gap-2 truncate pr-3">
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#E50914] shrink-0" />
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#FFB800] shrink-0" />
                       <span className="truncate">{progressStage || t('onboarding.syncing')}</span>
                     </span>
                     <span className="font-mono tabular-nums text-[#9CA3B2] shrink-0">
@@ -750,7 +750,7 @@ export function OnboardingView({
                   </div>
                   <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
                     <div
-                      className="h-full bg-[#E50914] transition-all duration-300"
+                      className="h-full bg-[#FFB800] transition-all duration-300"
                       style={{ width: `${progressPct}%` }}
                     />
                   </div>
@@ -774,7 +774,7 @@ export function OnboardingView({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="min-h-[48px] flex-1 px-5 py-3 rounded-lg bg-[#E50914] hover:bg-[#F6121D] disabled:opacity-50 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors shadow-lg shadow-[#E50914]/25 whitespace-nowrap"
+                  className="min-h-[48px] flex-1 px-5 py-3 rounded-lg bg-[#FFB800] hover:bg-[#FFC933] disabled:opacity-50 text-[#070B14] text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors shadow-lg shadow-[#FFB800]/25 whitespace-nowrap"
                 >
                   {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                   <span>
@@ -838,7 +838,7 @@ export function OnboardingView({
       {/* Subtle footer lock note */}
       <footer className="relative z-10 pb-6 text-center text-[11px] text-[#5B6273] flex items-center justify-center gap-1.5 px-4">
         <Lock className="w-3 h-3" />
-        <span>IPFLIX · {t('app.tagline')}</span>
+        <span>EFE HDTV · {t('app.tagline')}</span>
       </footer>
     </div>
   );

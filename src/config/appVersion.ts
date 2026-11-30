@@ -3,8 +3,8 @@ export const APP_VERSION_CODE = 10007;
 export const ANDROID_APPLICATION_ID = 'com.ipflix.app';
 export const WINDOWS_APP_ID = 'com.ipflix.desktop';
 
-export const GITHUB_OWNER = 'ipflixstream';
-export const GITHUB_REPO = 'ipflix-releasess';
+export const GITHUB_OWNER = '3youemretube48-dot';
+export const GITHUB_REPO = 'efetvkaynak';
 export const GITHUB_RELEASES_API = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases?per_page=100`;
 export const GITHUB_LATEST_RELEASE_API = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
 export const GITHUB_RELEASES_PAGE = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases`;

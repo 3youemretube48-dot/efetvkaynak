@@ -1294,7 +1294,7 @@ class LocalApiServer(
             return
         }
 
-        val apiConn = (URL("https://api.github.com/repos/ipflixstream/ipflix-releasess/releases?per_page=100").openConnection() as HttpsURLConnection).apply {
+        val apiConn = (URL("https://api.github.com/repos/3youemretube48-dot/efetvkaynak/releases?per_page=100").openConnection() as HttpsURLConnection).apply {
             connectTimeout = 15000
             readTimeout = 15000
             setRequestProperty("User-Agent", "IPFlix-Android/$versionName")
@@ -1492,7 +1492,7 @@ class LocalApiServer(
             .put("sha256Source", shaSource)
             .put("minimumSupportedVersion", minSupported)
             .put("mandatoryUpdate", mandatoryUpdate)
-            .put("releaseHtmlUrl", latest.optString("html_url", "https://github.com/ipflixstream/ipflix-releasess/releases"))
+            .put("releaseHtmlUrl", latest.optString("html_url", "https://github.com/3youemretube48-dot/efetvkaynak/releases"))
 
         val statusStr = when {
             !isNewer -> "up_to_date"

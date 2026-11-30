@@ -6015,7 +6015,7 @@ Add-Type -TypeDefinition $code
         signal: controller.signal,
         headers: {
           Accept: 'application/json',
-          'User-Agent': 'IPFLIX/1.0 (+https://github.com/ipflixx/ipflix-ai-studio)',
+          'User-Agent': 'EFETV/1.0 (+https://github.com/3youemretube48-dot/efetvkaynak)',
         },
       });
       if (resp.status === 429 && options?.isTvmaze) {

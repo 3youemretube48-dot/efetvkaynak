@@ -301,20 +301,20 @@ export function HomeSmartSearch({
   return (
     <section
       aria-label={t('nav.search')}
-      className="relative z-20 w-full px-4 sm:px-8 lg:px-12 xl:px-14 pt-3.5 sm:pt-4 pb-3.5 sm:pb-4 bg-[#08090D]"
+      className="relative z-20 w-full px-4 sm:px-8 lg:px-12 xl:px-14 pt-3.5 sm:pt-4 pb-3.5 sm:pb-4 bg-[#070B14]"
     >
       <div ref={containerRef} className="relative w-full max-w-4xl">
         {/* ALWAYS-VISIBLE SMART SEARCH INPUT */}
         <div
           className={`relative flex items-center rounded-xl transition-all duration-150 border ${
             focused
-              ? 'bg-[#151821] border-[#E50914]/85 ring-2 ring-[#E50914]/20 shadow-[0_8px_28px_-10px_rgba(229,9,20,0.35)]'
-              : 'bg-[#12141B] border-white/[0.1] hover:border-white/[0.18]'
+              ? 'bg-[#141D31] border-[#FFB800]/85 ring-2 ring-[#FFB800]/20 shadow-[0_8px_28px_-10px_rgba(255,184,0,0.35)]'
+              : 'bg-[#0E1526] border-white/[0.1] hover:border-white/[0.18]'
           }`}
         >
           <Search
             className={`w-[18px] h-[18px] ml-4 shrink-0 transition-colors ${
-              focused ? 'text-[#E50914]' : 'text-[#8B93A4]'
+              focused ? 'text-[#FFB800]' : 'text-[#8B93A4]'
             }`}
             aria-hidden="true"
           />
@@ -390,7 +390,7 @@ export function HomeSmartSearch({
             id="ipflix-home-search-results"
             ref={listRef}
             role="listbox"
-            className="absolute left-0 right-0 top-[calc(100%+8px)] z-40 rounded-xl bg-[#11131A]/98 backdrop-blur-2xl border border-white/[0.12] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.88)] overflow-hidden"
+            className="absolute left-0 right-0 top-[calc(100%+8px)] z-40 rounded-xl bg-[#0E1526]/98 backdrop-blur-2xl border border-white/[0.12] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.88)] overflow-hidden"
           >
             <div className="max-h-[min(56dvh,420px)] sm:max-h-[min(68vh,540px)] overflow-y-auto overscroll-contain divide-y divide-white/[0.06]">
               {/* RECENT SEARCHES (Only when focused with empty query & history exists) */}
@@ -476,7 +476,7 @@ export function HomeSmartSearch({
                         <div className="p-2.5 sm:p-3 space-y-1">
                           <div className="px-2.5 py-1 flex items-center justify-between text-xs font-semibold text-[#8B93A4]">
                             <span className="inline-flex items-center gap-1.5">
-                              <Film className="w-3.5 h-3.5 text-[#E50914]" />
+                              <Film className="w-3.5 h-3.5 text-[#FFB800]" />
                               {t('search.movieResults')}
                             </span>
                             <span className="tabular-nums text-[#6E7688]">
@@ -513,7 +513,7 @@ export function HomeSmartSearch({
                                     : 'text-[#E5E9F2] hover:bg-white/[0.06]'
                                 }`}
                               >
-                                <div className="w-9 h-[52px] rounded-md overflow-hidden bg-[#181B24] shrink-0">
+                                <div className="w-9 h-[52px] rounded-md overflow-hidden bg-[#141D31] shrink-0">
                                   <ResilientImage
                                     src={m.poster}
                                     fallbackSrcs={m.backdrop ? [m.backdrop] : undefined}
@@ -553,7 +553,7 @@ export function HomeSmartSearch({
                         <div className="p-2.5 sm:p-3 space-y-1">
                           <div className="px-2.5 py-1 flex items-center justify-between text-xs font-semibold text-[#8B93A4]">
                             <span className="inline-flex items-center gap-1.5">
-                              <Clapperboard className="w-3.5 h-3.5 text-[#E50914]" />
+                              <Clapperboard className="w-3.5 h-3.5 text-[#FFB800]" />
                               {t('search.seriesResults')}
                             </span>
                             <span className="tabular-nums text-[#6E7688]">
@@ -591,7 +591,7 @@ export function HomeSmartSearch({
                                     : 'text-[#E5E9F2] hover:bg-white/[0.06]'
                                 }`}
                               >
-                                <div className="w-9 h-[52px] rounded-md overflow-hidden bg-[#181B24] shrink-0">
+                                <div className="w-9 h-[52px] rounded-md overflow-hidden bg-[#141D31] shrink-0">
                                   <ResilientImage
                                     src={s.poster}
                                     fallbackSrcs={s.backdrop ? [s.backdrop] : undefined}
@@ -631,7 +631,7 @@ export function HomeSmartSearch({
                         <div className="p-2.5 sm:p-3 space-y-1">
                           <div className="px-2.5 py-1 flex items-center justify-between text-xs font-semibold text-[#8B93A4]">
                             <span className="inline-flex items-center gap-1.5">
-                              <Play className="w-3.5 h-3.5 text-[#E50914]" />
+                              <Play className="w-3.5 h-3.5 text-[#FFB800]" />
                               {t('search.episodeResults')}
                             </span>
                             <span className="tabular-nums text-[#6E7688]">
@@ -660,7 +660,7 @@ export function HomeSmartSearch({
                                     : 'text-[#E5E9F2] hover:bg-white/[0.06]'
                                 }`}
                               >
-                                <div className="w-16 h-10 rounded-md overflow-hidden bg-[#181B24] shrink-0">
+                                <div className="w-16 h-10 rounded-md overflow-hidden bg-[#141D31] shrink-0">
                                   <ResilientImage
                                     src={epMatch.episode.thumbnail || epMatch.series.backdrop || epMatch.series.poster}
                                     fallbackSrcs={[epMatch.series.backdrop, epMatch.series.poster]}
@@ -700,7 +700,7 @@ export function HomeSmartSearch({
                         <div className="p-2.5 sm:p-3 space-y-1">
                           <div className="px-2.5 py-1 flex items-center justify-between text-xs font-semibold text-[#8B93A4]">
                             <span className="inline-flex items-center gap-1.5">
-                              <Tv className="w-3.5 h-3.5 text-[#E50914]" />
+                              <Tv className="w-3.5 h-3.5 text-[#FFB800]" />
                               {t('search.liveResults')}
                             </span>
                             <span className="tabular-nums text-[#6E7688]">
@@ -730,7 +730,7 @@ export function HomeSmartSearch({
                                     : 'text-[#E5E9F2] hover:bg-white/[0.06]'
                                 }`}
                               >
-                                <div className="w-12 h-9 rounded-md overflow-hidden bg-[#181B24] border border-white/[0.06] flex items-center justify-center p-1 shrink-0">
+                                <div className="w-12 h-9 rounded-md overflow-hidden bg-[#141D31] border border-white/[0.06] flex items-center justify-center p-1 shrink-0">
                                   <ResilientImage
                                     src={ch.logo}
                                     alt={cleanName}
@@ -749,7 +749,7 @@ export function HomeSmartSearch({
                                       .join(' · ')}
                                   </p>
                                 </div>
-                                <span className="text-[11px] font-medium text-[#E50914] shrink-0">
+                                <span className="text-[11px] font-medium text-[#FFB800] shrink-0">
                                   {t('search.typeLive')}
                                 </span>
                               </button>
@@ -763,7 +763,7 @@ export function HomeSmartSearch({
                         <div className="p-2.5 sm:p-3 space-y-1">
                           <div className="px-2.5 py-1 flex items-center justify-between text-xs font-semibold text-[#8B93A4]">
                             <span className="inline-flex items-center gap-1.5">
-                              <FolderKanban className="w-3.5 h-3.5 text-[#E50914]" />
+                              <FolderKanban className="w-3.5 h-3.5 text-[#FFB800]" />
                               {t('search.categoryResults')}
                             </span>
                             <span className="tabular-nums text-[#6E7688]">
@@ -812,7 +812,7 @@ export function HomeSmartSearch({
 
                       {/* VIEW ALL RESULTS FOOTER ACTION */}
                       {results.totals.all > 0 && (
-                        <div className="p-2 bg-[#0D0F15]">
+                        <div className="p-2 bg-[#0A0F1C]">
                           {(() => {
                             const idx = actionIndexByKey.get('view_all') ?? -1;
                             const isActive = idx === activeIndex;
@@ -834,7 +834,7 @@ export function HomeSmartSearch({
                                 }
                                 className={`w-full min-h-[44px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 transition-colors ${
                                   isActive
-                                    ? 'bg-[#E50914] text-white'
+                                    ? 'bg-[#FFB800] text-[#070B14]'
                                     : 'text-[#E5E9F2] hover:bg-white/[0.07]'
                                 }`}
                               >

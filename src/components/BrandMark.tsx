@@ -26,12 +26,12 @@ export function BrandMark({
 
   const textClass =
     size === 'sm'
-      ? 'text-[18px] tracking-[0.07em]'
+      ? 'text-[17px] tracking-[0.06em]'
       : size === 'lg'
-      ? 'text-[28px] sm:text-[34px] tracking-[0.08em]'
+      ? 'text-[26px] sm:text-[32px] tracking-[0.06em]'
       : size === 'xl'
-      ? 'text-[40px] sm:text-[54px] tracking-[0.09em]'
-      : 'text-[21px] tracking-[0.07em]';
+      ? 'text-[36px] sm:text-[48px] tracking-[0.07em]'
+      : 'text-[20px] tracking-[0.06em]';
 
   const gapClass =
     size === 'xl' ? 'gap-3.5 sm:gap-4' : size === 'lg' ? 'gap-3' : 'gap-2.5';
@@ -40,84 +40,80 @@ export function BrandMark({
     <span
       className={`relative inline-flex items-center ${gapClass} whitespace-nowrap shrink-0 select-none overflow-hidden rounded-xl ${className}`}
     >
-      {/* Minimal Cinematic IPFLIX Monolith + Prism App Symbol */}
+      {/* EFE HDTV Glass App Tile + Amber-Gold Play Triangle */}
       <svg
         viewBox="0 0 40 40"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className={`${iconDims} shrink-0 drop-shadow-[0_4px_14px_rgba(229,9,20,0.22)]`}
+        className={`${iconDims} shrink-0 drop-shadow-[0_4px_14px_rgba(255,184,0,0.22)]`}
         aria-hidden="true"
       >
         <defs>
           <linearGradient
-            id={`ipf-bg-${uid}`}
+            id={`efe-bg-${uid}`}
             x1="4"
             y1="2"
             x2="36"
             y2="38"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0%" stopColor="#1A1D28" />
-            <stop offset="58%" stopColor="#10121A" />
-            <stop offset="100%" stopColor="#08090D" />
+            <stop offset="0%" stopColor="#232631" />
+            <stop offset="56%" stopColor="#121726" />
+            <stop offset="100%" stopColor="#070B14" />
           </linearGradient>
           <linearGradient
-            id={`ipf-red-${uid}`}
-            x1="9"
-            y1="8"
-            x2="14"
-            y2="32"
+            id={`efe-sheen-${uid}`}
+            x1="4"
+            y1="3"
+            x2="28"
+            y2="28"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0%" stopColor="#FF2A35" />
-            <stop offset="52%" stopColor="#E50914" />
-            <stop offset="100%" stopColor="#B8060F" />
+            <stop offset="0%" stopColor="#FFB800" stopOpacity="0.2" />
+            <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0.06" />
+            <stop offset="100%" stopColor="#070B14" stopOpacity="0" />
           </linearGradient>
           <linearGradient
-            id={`ipf-prism-${uid}`}
-            x1="17"
-            y1="9"
-            x2="32"
-            y2="31"
+            id={`efe-gold-${uid}`}
+            x1="15"
+            y1="11"
+            x2="29"
+            y2="29"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="76%" stopColor="#F1F4FA" />
-            <stop offset="100%" stopColor="#CFD7E6" />
+            <stop offset="0%" stopColor="#FFD23F" />
+            <stop offset="55%" stopColor="#FFB800" />
+            <stop offset="100%" stopColor="#E59A00" />
           </linearGradient>
         </defs>
 
-        {/* Obsidian-Charcoal App Tile with Subtle Specular Rim */}
-        <rect x="1" y="1" width="38" height="38" rx="9.5" fill={`url(#ipf-bg-${uid})`} />
+        {/* Midnight Navy-Obsidian Glass Tile with Subtle Amber Rim */}
+        <rect x="1" y="1" width="38" height="38" rx="9.5" fill={`url(#efe-bg-${uid})`} />
+        <rect x="1" y="1" width="38" height="38" rx="9.5" fill={`url(#efe-sheen-${uid})`} />
         <rect
           x="1.5"
           y="1.5"
           width="37"
           height="37"
           rx="9"
-          stroke="#FFFFFF"
-          strokeOpacity="0.13"
+          stroke="#FFB800"
+          strokeOpacity="0.34"
           strokeWidth="1"
         />
 
-        {/* Crimson Signal Pillar ("I") */}
-        <rect x="9.5" y="9" width="4.6" height="22" rx="1.6" fill={`url(#ipf-red-${uid})`} />
-
-        {/* Forward Cinema Play Prism */}
+        {/* Crisp Amber-Gold Play Triangle */}
         <path
-          d="M17 10.6C17 9.35 18.35 8.58 19.42 9.21L30.92 15.96C31.95 16.56 32.58 17.66 32.58 18.85V21.15C32.58 22.34 31.95 23.44 30.92 24.04L19.42 30.79C18.35 31.42 17 30.65 17 29.4V10.6Z"
-          fill={`url(#ipf-prism-${uid})`}
+          d="M15.2 12.6C15.2 11.45 16.45 10.75 17.45 11.35L29.15 18.35C30.12 18.93 30.12 20.32 29.15 20.9L17.45 27.9C16.45 28.5 15.2 27.8 15.2 26.65V12.6Z"
+          transform="translate(0 0.4)"
+          fill={`url(#efe-gold-${uid})`}
         />
-
-        {/* Subtle Crimson Kinetic Bevel Cut */}
-        <path d="M17 24.7L27.4 20L17 28.6V24.7Z" fill="#E50914" />
       </svg>
 
       {!compact && (
         <span
           className={`font-display font-extrabold leading-none text-[#F5F7FA] ${textClass}`}
         >
-          IP<span className="text-[#E50914]">FLIX</span>
+          EFE <span className="text-[#FFB800]">HDTV</span>
         </span>
       )}
 

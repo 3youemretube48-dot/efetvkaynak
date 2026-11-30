@@ -92,13 +92,13 @@ test('Android manifests and TV Leanback resources are configured for Phone and A
   );
 });
 
-test('Android LocalApiServer, MainActivity, and IPFlixNativeBridge use ipflixstream/ipflix-releasess, isolate Phone vs TV APKs, and handle install confirmation', () => {
+test('Android LocalApiServer, MainActivity, and IPFlixNativeBridge use 3youemretube48-dot/efetvkaynak, isolate Phone vs TV APKs, and handle install confirmation', () => {
   const localApi = fs.readFileSync(
     path.join(ROOT_DIR, 'android', 'app', 'src', 'main', 'java', 'com', 'ipflix', 'app', 'proxy', 'LocalApiServer.kt'),
     'utf8'
   );
-  assert.match(localApi, /https:\/\/api\.github\.com\/repos\/ipflixstream\/ipflix-releasess\/releases\?per_page=100/);
-  assert.match(localApi, /https:\/\/github\.com\/ipflixstream\/ipflix-releasess\/releases/);
+  assert.match(localApi, /https:\/\/api\.github\.com\/repos\/3youemretube48-dot\/efetvkaynak\/releases\?per_page=100/);
+  assert.match(localApi, /https:\/\/github\.com\/3youemretube48-dot\/efetvkaynak\/releases/);
   assert.doesNotMatch(localApi, /ipflixx\/ipflix-ai-studio/);
   assert.doesNotMatch(localApi, /bestRelease\s*\?:\s*pool\.firstOrNull\(\)/);
 
@@ -140,7 +140,7 @@ test('Android LocalApiServer, MainActivity, and IPFlixNativeBridge use ipflixstr
   assert.match(bridge, /fun setScreenOrientation\(/);
 });
 
-test('releaseParser strictly isolates Phone APK, TV APK, and Windows EXE on shared ipflixstream/ipflix-releasess release', async () => {
+test('releaseParser strictly isolates Phone APK, TV APK, and Windows EXE on shared 3youemretube48-dot/efetvkaynak release', async () => {
   const mod = await import('../src/services/releaseParser.ts');
   const phoneHash = '1'.repeat(64);
   const tvHash = '2'.repeat(64);
@@ -158,21 +158,21 @@ test('releaseParser strictly isolates Phone APK, TV APK, and Windows EXE on shar
     draft: false,
     prerelease: false,
     published_at: '2026-11-24T12:00:00Z',
-    html_url: 'https://github.com/ipflixstream/ipflix-releasess/releases/tag/v1.0.6',
+    html_url: 'https://github.com/3youemretube48-dot/efetvkaynak/releases/tag/v1.0.6',
     assets: [
       {
         name: 'IPFlix-Windows-Setup.exe',
-        browser_download_url: 'https://github.com/ipflixstream/ipflix-releasess/releases/download/v1.0.6/IPFlix-Windows-Setup.exe',
+        browser_download_url: 'https://github.com/3youemretube48-dot/efetvkaynak/releases/download/v1.0.6/IPFlix-Windows-Setup.exe',
         size: 95_000_000,
       },
       {
         name: 'IPFlix-Android-Phone.apk',
-        browser_download_url: 'https://github.com/ipflixstream/ipflix-releasess/releases/download/v1.0.6/IPFlix-Android-Phone.apk',
+        browser_download_url: 'https://github.com/3youemretube48-dot/efetvkaynak/releases/download/v1.0.6/IPFlix-Android-Phone.apk',
         size: 25_000_000,
       },
       {
         name: 'IPFlix-Android-TV.apk',
-        browser_download_url: 'https://github.com/ipflixstream/ipflix-releasess/releases/download/v1.0.6/IPFlix-Android-TV.apk',
+        browser_download_url: 'https://github.com/3youemretube48-dot/efetvkaynak/releases/download/v1.0.6/IPFlix-Android-TV.apk',
         size: 26_000_000,
       },
     ],
@@ -235,12 +235,12 @@ test('releaseParser strictly isolates Phone APK, TV APK, and Windows EXE on shar
   assert.equal(phoneMissingRes.latest?.assetName ?? null, null);
 });
 
-test('Android release workflow & publish-android-release.mjs target ipflix-releasess safely without altering Windows assets', async () => {
+test('Android release workflow & publish-android-release.mjs target 3youemretube48-dot/efetvkaynak safely without altering Windows assets', async () => {
   const workflow = fs.readFileSync(path.join(ROOT_DIR, '.github', 'workflows', 'release.yml'), 'utf8');
   assert.doesNotMatch(workflow, /build-windows:/);
   assert.doesNotMatch(workflow, /secrets\.GITHUB_TOKEN/);
-  assert.match(workflow, /secrets\.PUBLIC_RELEASE_TOKEN/);
-  assert.match(workflow, /ipflixstream\/ipflix-releasess/);
+  assert.match(workflow, /secrets\.EFETV_GITHUB_TOKEN/);
+  assert.match(workflow, /3youemretube48-dot\/efetvkaynak/);
   assert.match(workflow, /default:\s*'v1\.0\.9-android'/);
   assert.match(workflow, /default:\s*'all'/);
   assert.doesNotMatch(workflow, /workflow_call:/);
@@ -400,12 +400,12 @@ test('Phone 1.0.7 mobile player fullscreen/rotate/insets wiring and 1.0.6 -> 1.0
     body: 'Android Phone rotation update\n<!-- ipflix-meta: {"version":"1.0.7","versionCode":10007,"channelVersions":{"android_apk":"1.0.7"},"channelVersionCodes":{"android_apk":10007}} -->',
     draft: false,
     prerelease: false,
-    html_url: 'https://github.com/ipflixstream/ipflix-releasess/releases/tag/v1.0.7-android',
+    html_url: 'https://github.com/3youemretube48-dot/efetvkaynak/releases/tag/v1.0.7-android',
     assets: [
       {
         name: 'IPFlix-Android-Phone.apk',
         browser_download_url:
-          'https://github.com/ipflixstream/ipflix-releasess/releases/download/v1.0.7-android/IPFlix-Android-Phone.apk',
+          'https://github.com/3youemretube48-dot/efetvkaynak/releases/download/v1.0.7-android/IPFlix-Android-Phone.apk',
         size: 25_000_000,
       },
     ],
@@ -445,12 +445,12 @@ test('Phone 1.0.7 mobile player fullscreen/rotate/insets wiring and 1.0.6 -> 1.0
     body: 'Shared Android Phone + TV v1.0.8\n<!-- ipflix-meta: {"version":"1.0.8","versionCode":10008,"channelVersions":{"android_apk":"1.0.8","android_tv_apk":"1.0.8"},"channelVersionCodes":{"android_apk":10008,"android_tv_apk":10008}} -->',
     draft: false,
     prerelease: false,
-    html_url: 'https://github.com/ipflixstream/ipflix-releasess/releases/tag/v1.0.8-android',
+    html_url: 'https://github.com/3youemretube48-dot/efetvkaynak/releases/tag/v1.0.8-android',
     assets: [
       {
         name: 'IPFlix-Android.apk',
         browser_download_url:
-          'https://github.com/ipflixstream/ipflix-releasess/releases/download/v1.0.8-android/IPFlix-Android.apk',
+          'https://github.com/3youemretube48-dot/efetvkaynak/releases/download/v1.0.8-android/IPFlix-Android.apk',
         size: 26_000_000,
       },
     ],
@@ -782,7 +782,7 @@ test('build-google-play.yml produces a single signed Google Play AAB via bundleP
   assert.match(wf, /android:targetSdkVersion="36"/);
   assert.match(wf, /name:\s*ipflix-google-play-aab/);
   assert.match(wf, /release\/IPFlix-GooglePlay\.aab/);
-  assert.doesNotMatch(wf, /ipflix-releasess|publish-android-release\.mjs/);
+  assert.doesNotMatch(wf, /ipflix-releasess|efetvkaynak|publish-android-release\.mjs/);
 });
 
 test('Native MainActivity & IPFlixNativeBridge detect Android TV at runtime (UiModeManager + FEATURE_LEANBACK) and preserve Phone screen behavior', () => {
